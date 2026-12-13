@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { SITE_CONFIG } from "../../data/portfolio";
 
+export const runtime = "nodejs";
+
 interface ContactRequestBody {
   name?: string;
   email?: string;
