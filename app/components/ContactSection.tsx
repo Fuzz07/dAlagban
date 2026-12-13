@@ -6,8 +6,19 @@ import {
   SITE_CONFIG,
   SUBJECT_OPTIONS,
 } from "../data/portfolio";
+import ContactMessenger, { type ChatTelemetryEvent } from "./ContactMessenger";
+
+type ContactMode = "messenger" | "email";
 
 export default function ContactSection() {
+  const [mode, setMode] = useState<ContactMode>("messenger");
+  const [logs, setLogs] = useState<ChatTelemetryEvent[]>(() =>
+    INFERENCE_LOGS.map((item) => ({ ...item })),
+  );
+  const [formName, setFormName] = useState("");
+  const [formEmail, setFormEmail] = useState("");
+  const [formSubject, setFormSubject] = useState<string>(SUBJECT_OPTIONS[0]);
+  const [formMessage, setFormMessage] = useState("");
   const [submitted, setSubmitted] = useState<{
     name: string;
     email: string;
@@ -15,16 +26,29 @@ export default function ContactSection() {
     message: string;
   } | null>(null);
 
+  const handleTelemetry = (event: ChatTelemetryEvent) => {
+    setLogs((prev) => [...prev.slice(-9), event]);
+  };
+
+  const handleHandoffToEmail = (transcript: string, guestName: string) => {
+    if (guestName) setFormName(guestName);
+    setFormSubject("Direct Messenger Transcript");
+    setFormMessage(transcript);
+    setMode("email");
+  };
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const subject = String(formData.get("subject") || SUBJECT_OPTIONS[0]);
-    const message = String(formData.get("message") || "").trim();
+    const name = formName.trim();
+    const email = formEmail.trim();
+    const subject = formSubject || SUBJECT_OPTIONS[0];
+    const message = formMessage.trim();
 
     setSubmitted({ name, email, subject, message });
-    e.currentTarget.reset();
+    setFormName("");
+    setFormEmail("");
+    setFormSubject(SUBJECT_OPTIONS[0]);
+    setFormMessage("");
   };
 
   const mailtoUrl = submitted
@@ -107,7 +131,7 @@ export default function ContactSection() {
               </div>
 
               <div aria-label="Inference pipeline telemetry" className="ct-console-body">
-                {INFERENCE_LOGS.map((line, idx) => (
+                {logs.map((line, idx) => (
                   <div
                     className="ct-log-line"
                     data-scroll-item="row"
@@ -166,108 +190,140 @@ export default function ContactSection() {
 
           <div className="ct-card" data-scroll-item="panel-right">
             <div aria-hidden="true" className="ct-card__scan" />
-            <form className="ct-form" onSubmit={handleSubmit}>
-              <div
-                className="ct-row-2"
-                data-scroll-item="rise"
-                data-scroll-stagger="0"
-              >
-                <div className="ct-field">
-                  <input
-                    autoComplete="name"
-                    className="ct-input"
-                    id="ct-name"
-                    name="name"
-                    placeholder=" "
-                    required
-                  />
-                  <label className="ct-float-label" htmlFor="ct-name">
-                    Full name
-                  </label>
-                </div>
-                <div className="ct-field">
-                  <input
-                    autoComplete="email"
-                    className="ct-input"
-                    id="ct-email"
-                    name="email"
-                    placeholder=" "
-                    required
-                    type="email"
-                  />
-                  <label className="ct-float-label" htmlFor="ct-email">
-                    Email address
-                  </label>
-                </div>
-              </div>
 
+            <div className="ct-card-head">
               <div
-                className="ct-field"
-                data-scroll-item="rise"
-                data-scroll-stagger="1"
+                aria-label="Choose contact channel"
+                className="ct-mode-tabs"
+                role="tablist"
               >
-                <span className="ct-select-label">SUBJECT</span>
-                <select
-                  aria-label="Subject"
-                  className="ct-select"
-                  defaultValue={SUBJECT_OPTIONS[0]}
-                  name="subject"
+                <button
+                  aria-selected={mode === "messenger"}
+                  className={`ct-mode-tab${mode === "messenger" ? " is-active" : ""}`}
+                  onClick={() => setMode("messenger")}
+                  role="tab"
+                  type="button"
                 >
-                  <option disabled value="">
-                    Select a subject
-                  </option>
-                  {SUBJECT_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-                <span aria-hidden="true" className="ct-select-chevron">
-                  ▼
-                </span>
+                  <span aria-hidden="true" className="ct-mode-dot" />
+                  <span>Direct Messenger</span>
+                </button>
+                <button
+                  aria-selected={mode === "email"}
+                  className={`ct-mode-tab${mode === "email" ? " is-active" : ""}`}
+                  onClick={() => setMode("email")}
+                  role="tab"
+                  type="button"
+                >
+                  <span>Email Form</span>
+                </button>
               </div>
+              <span className="ct-mode-hint">
+                {mode === "messenger" ? "INSTANT REPLY" : "DIRECT INBOX"}
+              </span>
+            </div>
 
-              <div
-                className="ct-field"
-                data-scroll-item="rise"
-                data-scroll-stagger="2"
-              >
-                <textarea
-                  className="ct-textarea"
-                  id="ct-message"
-                  name="message"
-                  placeholder=" "
-                  required
-                  rows={5}
-                />
-                <label className="ct-float-label" htmlFor="ct-message">
-                  Your message
-                </label>
-              </div>
+            {mode === "messenger" ? (
+              <ContactMessenger
+                onHandoffToEmail={handleHandoffToEmail}
+                onTelemetry={handleTelemetry}
+              />
+            ) : (
+              <form className="ct-form" onSubmit={handleSubmit}>
+                <div className="ct-row-2">
+                  <div className="ct-field">
+                    <input
+                      autoComplete="name"
+                      className="ct-input"
+                      id="ct-name"
+                      name="name"
+                      onChange={(e) => setFormName(e.target.value)}
+                      placeholder=" "
+                      required
+                      value={formName}
+                    />
+                    <label className="ct-float-label" htmlFor="ct-name">
+                      Full name
+                    </label>
+                  </div>
+                  <div className="ct-field">
+                    <input
+                      autoComplete="email"
+                      className="ct-input"
+                      id="ct-email"
+                      name="email"
+                      onChange={(e) => setFormEmail(e.target.value)}
+                      placeholder=" "
+                      required
+                      type="email"
+                      value={formEmail}
+                    />
+                    <label className="ct-float-label" htmlFor="ct-email">
+                      Email address
+                    </label>
+                  </div>
+                </div>
 
-              <button
-                className="ct-submit"
-                data-scroll-item="rise"
-                data-scroll-stagger="3"
-                type="submit"
-              >
-                <span>Send message</span>
-                <span aria-hidden="true" className="ct-submit-icon">
-                  <svg
-                    fill="none"
-                    height="16"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                    width="16"
+                <div className="ct-field">
+                  <span className="ct-select-label">SUBJECT</span>
+                  <select
+                    aria-label="Subject"
+                    className="ct-select"
+                    name="subject"
+                    onChange={(e) => setFormSubject(e.target.value)}
+                    value={formSubject}
                   >
-                    <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
-                  </svg>
-                </span>
-              </button>
-            </form>
+                    <option disabled value="">
+                      Select a subject
+                    </option>
+                    <option value="Direct Messenger Transcript">
+                      Direct Messenger Transcript
+                    </option>
+                    {SUBJECT_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                  <span aria-hidden="true" className="ct-select-chevron">
+                    ▼
+                  </span>
+                </div>
+
+                <div className="ct-field">
+                  <textarea
+                    className="ct-textarea"
+                    id="ct-message"
+                    name="message"
+                    onChange={(e) => setFormMessage(e.target.value)}
+                    placeholder=" "
+                    required
+                    rows={5}
+                    value={formMessage}
+                  />
+                  <label className="ct-float-label" htmlFor="ct-message">
+                    Your message
+                  </label>
+                </div>
+
+                <button className="ct-submit" type="submit">
+                  <span>Send message</span>
+                  <span aria-hidden="true" className="ct-submit-icon">
+                    <svg
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                    >
+                      <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+                    </svg>
+                  </span>
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>
