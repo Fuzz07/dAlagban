@@ -70,9 +70,9 @@ export default function GlowCursor() {
           pointer.y,
           44,
         );
-        mainGrad.addColorStop(0, "rgba(112, 65, 181, 0.22)");
-        mainGrad.addColorStop(0.55, "rgba(199, 92, 16, 0.10)");
-        mainGrad.addColorStop(1, "rgba(112, 65, 181, 0)");
+        mainGrad.addColorStop(0, "rgba(102, 0, 255, 0.22)");
+        mainGrad.addColorStop(0.55, "rgb(98, 0, 255)");
+        mainGrad.addColorStop(1, "rgba(98, 26, 207, 0.54)");
         ctx.fillStyle = mainGrad;
         ctx.beginPath();
         ctx.arc(pointer.x, pointer.y, 44, 0, Math.PI * 2);
@@ -88,7 +88,7 @@ export default function GlowCursor() {
         }
         const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 26);
         g.addColorStop(0, `rgba(112, 65, 181, ${pt.alpha * 0.28})`);
-        g.addColorStop(1, "rgba(112, 65, 181, 0)");
+        g.addColorStop(1, "rgba(111, 65, 181, 0.89)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, 26, 0, Math.PI * 2);
