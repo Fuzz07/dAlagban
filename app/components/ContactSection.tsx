@@ -19,11 +19,15 @@ export default function ContactSection() {
   const [formEmail, setFormEmail] = useState("");
   const [formSubject, setFormSubject] = useState<string>(SUBJECT_OPTIONS[0]);
   const [formMessage, setFormMessage] = useState("");
+  const [sendingEmail, setSendingEmail] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<{
     name: string;
     email: string;
     subject: string;
     message: string;
+    recipient: string;
+    provider?: string;
   } | null>(null);
 
   const handleTelemetry = (event: ChatTelemetryEvent) => {
@@ -34,30 +38,92 @@ export default function ContactSection() {
     if (guestName) setFormName(guestName);
     setFormSubject("Direct Messenger Transcript");
     setFormMessage(transcript);
+    setSendError(null);
     setMode("email");
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sendingEmail) return;
+
     const name = formName.trim();
     const email = formEmail.trim();
     const subject = formSubject || SUBJECT_OPTIONS[0];
     const message = formMessage.trim();
 
-    setSubmitted({ name, email, subject, message });
-    setFormName("");
-    setFormEmail("");
-    setFormSubject(SUBJECT_OPTIONS[0]);
-    setFormMessage("");
+    setSendingEmail(true);
+    setSendError(null);
+
+    handleTelemetry({
+      tag: "MAIL",
+      tone: "indigo",
+      text: `dispatching to ${SITE_CONFIG.email}...`,
+    });
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        recipient?: string;
+        provider?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !data.ok) {
+        const errMsg =
+          data.error ||
+          "Direct send failed. You can open your mail app below as a fallback.";
+        setSendError(errMsg);
+        handleTelemetry({
+          tag: "WARN",
+          tone: "amber",
+          text: errMsg.slice(0, 48),
+        });
+        return;
+      }
+
+      handleTelemetry({
+        tag: "DONE",
+        tone: "orange",
+        text: `delivered via ${data.provider || "mail"} -> ${data.recipient || SITE_CONFIG.email}`,
+      });
+
+      setSubmitted({
+        name,
+        email,
+        subject,
+        message,
+        recipient: data.recipient || SITE_CONFIG.email,
+        provider: data.provider,
+      });
+      setFormName("");
+      setFormEmail("");
+      setFormSubject(SUBJECT_OPTIONS[0]);
+      setFormMessage("");
+    } catch {
+      const errMsg =
+        "Network error while sending. You can retry or open your mail app below.";
+      setSendError(errMsg);
+      handleTelemetry({
+        tag: "WARN",
+        tone: "amber",
+        text: "mail network request failed",
+      });
+    } finally {
+      setSendingEmail(false);
+    }
   };
 
-  const mailtoUrl = submitted
-    ? `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
-        `${submitted.subject}: note from ${submitted.name}`,
-      )}&body=${encodeURIComponent(
-        `${submitted.message}\n\nReply to: ${submitted.email}`,
-      )}`
-    : "#";
+  const draftMailtoUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+    `${formSubject || SUBJECT_OPTIONS[0]}: note from ${formName || "Guest"}`,
+  )}&body=${encodeURIComponent(
+    `${formMessage}\n\nReply to: ${formEmail}`,
+  )}`;
 
   return (
     <section
@@ -305,8 +371,28 @@ export default function ContactSection() {
                   </label>
                 </div>
 
-                <button className="ct-submit" type="submit">
-                  <span>Send message</span>
+                {sendError && (
+                  <div className="ct-form-error" role="alert">
+                    <p>{sendError}</p>
+                    <a
+                      className="ct-form-fallback-link"
+                      href={draftMailtoUrl}
+                    >
+                      Open in Mail app instead ↗
+                    </a>
+                  </div>
+                )}
+
+                <button
+                  className="ct-submit"
+                  disabled={sendingEmail}
+                  type="submit"
+                >
+                  <span>
+                    {sendingEmail
+                      ? `Sending to ${SITE_CONFIG.email}...`
+                      : "Send message"}
+                  </span>
                   <span aria-hidden="true" className="ct-submit-icon">
                     <svg
                       fill="none"
@@ -361,7 +447,7 @@ export default function ContactSection() {
                 fontSize: "1.35rem",
               }}
             >
-              Message queued, {submitted.name}
+              Email sent, {submitted.name}
             </h3>
             <p
               style={{
@@ -371,9 +457,11 @@ export default function ContactSection() {
                 color: "rgba(255,255,255,0.64)",
               }}
             >
-              Thanks for reaching out about{" "}
-              <strong style={{ color: "#fff" }}>{submitted.subject}</strong>. You
-              can also launch your mail client directly below.
+              Your message about{" "}
+              <strong style={{ color: "#fff" }}>{submitted.subject}</strong> was
+              delivered directly to{" "}
+              <strong style={{ color: "#fff" }}>{submitted.recipient}</strong>.
+              Dave can reply to {submitted.email}.
             </p>
             <div
               style={{
@@ -383,15 +471,12 @@ export default function ContactSection() {
                 justifyContent: "center",
               }}
             >
-              <a className="pill-btn pill-btn--white" href={mailtoUrl}>
-                Open in Mail app ↗
-              </a>
               <button
-                className="pill-btn pill-btn--ghost"
+                className="pill-btn pill-btn--white"
                 onClick={() => setSubmitted(null)}
                 type="button"
               >
-                Close
+                Done
               </button>
             </div>
           </div>
