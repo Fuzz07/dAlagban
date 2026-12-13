@@ -57,8 +57,8 @@ export default function GlowCursor() {
       ctx.clearRect(0, 0, width, height);
 
       if (pointer.active) {
-        pointer.x += (pointer.tx - pointer.x) * 0.3;
-        pointer.y += (pointer.ty - pointer.y) * 0.3;
+        pointer.x += (pointer.tx - pointer.x) * 0.8;
+        pointer.y += (pointer.ty - pointer.y) * 0.8;
 
         const lastPoint = trail[trail.length - 1];
         if (
@@ -109,9 +109,9 @@ export default function GlowCursor() {
 
         const tailFade = trail[0].life;
         ctx.globalAlpha = tailFade;
-        drawTrail(20, "rgba(112, 65, 181, 0.12)");
+        drawTrail(20, "rgba(51, 224, 255, 0.47)");
         drawTrail(8, gradient);
-        drawTrail(2, "rgba(255, 255, 255, 0.72)");
+        drawTrail(2, "rgba(225, 0, 255, 0.72)");
         ctx.globalAlpha = 1;
       }
 
