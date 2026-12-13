@@ -2,11 +2,12 @@ import { NAV_ITEMS, SITE_CONFIG } from "../data/portfolio";
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-scroll-section="">
       <div aria-hidden="true" className="sec-dots" />
       <div
         aria-hidden="true"
         className="ambient-glow"
+        data-scroll-glow="a"
         style={{
           top: "-12rem",
           left: "50%",
@@ -19,16 +20,24 @@ export default function SiteFooter() {
 
       <div className="container-6xl" style={{ position: "relative", zIndex: 2 }}>
         <div>
-          <h2 className="footer-cta-title">
+          <h2 className="footer-cta-title" data-scroll-item="headline">
             Have an AI problem?
             <br />
             <span className="accent-italic">Let&apos;s solve it.</span>
           </h2>
-          <p className="footer-cta-sub">
+          <p
+            className="footer-cta-sub"
+            data-scroll-item="rise"
+            data-scroll-stagger="1"
+          >
             Open to AI/ML roles, research collaborations, and ambitious builds —
             from RAG systems to production LLM apps.
           </p>
-          <div className="footer-cta-actions">
+          <div
+            className="footer-cta-actions"
+            data-scroll-item="rise"
+            data-scroll-stagger="2"
+          >
             <a className="footer-cta-pill" href="#contact">
               <span>Start a conversation</span>
               <span aria-hidden="true" className="footer-cta-circle">
@@ -48,7 +57,11 @@ export default function SiteFooter() {
         </div>
 
         <div className="footer-links-grid">
-          <div className="footer-col">
+          <div
+            className="footer-col"
+            data-scroll-item="rise"
+            data-scroll-stagger="0"
+          >
             <h3>MENU</h3>
             <div className="footer-col-list">
               {NAV_ITEMS.map((item) => (
@@ -59,7 +72,11 @@ export default function SiteFooter() {
             </div>
           </div>
 
-          <div className="footer-col">
+          <div
+            className="footer-col"
+            data-scroll-item="rise"
+            data-scroll-stagger="1"
+          >
             <h3>SOCIAL</h3>
             <div className="footer-col-list">
               <a
@@ -86,7 +103,11 @@ export default function SiteFooter() {
             </div>
           </div>
 
-          <div className="footer-col">
+          <div
+            className="footer-col"
+            data-scroll-item="rise"
+            data-scroll-stagger="2"
+          >
             <h3>CONTACT</h3>
             <div className="footer-col-list">
               <a href="#contact">Send a message</a>
@@ -101,7 +122,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="footer-copy-bar">
+        <div className="footer-copy-bar" data-scroll-item="rise">
           <span>
             © {SITE_CONFIG.year} {SITE_CONFIG.fullName.toUpperCase()} — All
             rights reserved
@@ -118,7 +139,11 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="footer-wordmark-wrap">
+      <div
+        aria-hidden="true"
+        className="footer-wordmark-wrap"
+        data-scroll-item="wordmark"
+      >
         <p className="footer-wordmark">{SITE_CONFIG.fullName.toUpperCase()}</p>
       </div>
     </footer>

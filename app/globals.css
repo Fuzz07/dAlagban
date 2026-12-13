@@ -935,6 +935,12 @@ textarea:focus-visible {
   transform: scale(var(--cs));
   transform-origin: center 68%;
   opacity: calc(1 - max(0, (var(--bgo) - 0.85) * 6.5));
+  will-change: transform, opacity;
+}
+
+.hero-portrait-reveal {
+  width: 100%;
+  height: 100%;
   will-change: transform, clip-path, filter, opacity;
   animation: heroPortraitReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
@@ -1097,6 +1103,11 @@ textarea:focus-visible {
   pointer-events: none;
   transform: translate3d(0, var(--cty), 0);
   opacity: var(--fade);
+  will-change: transform, opacity;
+}
+
+.hero-wordmark-inner {
+  display: inline-block;
   animation: wordmarkRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
 }
 
@@ -1439,7 +1450,7 @@ textarea:focus-visible {
   fill: none;
   stroke-width: 5;
   stroke-linecap: round;
-  transition: stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  stroke-dashoffset: calc(var(--circ, 276.46) - (var(--circ, 276.46) - var(--target-offset, 0)) * var(--enter, 1));
 }
 
 .skill-icon-img {
@@ -1478,6 +1489,7 @@ textarea:focus-visible {
    ========================================================= */
 .work-section {
   position: relative;
+  overflow-x: clip;
   background: linear-gradient(180deg, var(--surface-b), var(--surface-c));
   padding: 6rem 0 7.5rem;
 }
@@ -1662,6 +1674,7 @@ textarea:focus-visible {
    WORK IN FRAMES — WEBGL CAROUSEL (#gallery)
    ========================================================= */
 .gallery-section {
+  overflow-x: clip;
   background: var(--surface-a);
   padding: 6rem 0 5rem;
 }
@@ -2439,4 +2452,188 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  [data-scroll-item],
+  [data-scroll-section] .sec-dots,
+  [data-scroll-section] [data-scroll-glow],
+  .project-thumb img {
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* =========================================================
+   CONTINUOUS SCROLL CHOREOGRAPHY
+   ========================================================= */
+:root[data-scroll-ready="true"] [data-scroll-section] .sec-dots {
+  translate: 0 calc(var(--sc, 0) * -42px);
+  scale: calc(1 + var(--sp, 0.5) * 0.06);
+  opacity: calc(0.55 + var(--sp, 0.5) * 0.35);
+  will-change: translate, scale;
+}
+
+:root[data-scroll-ready="true"] [data-scroll-section] .sec-dots--light {
+  opacity: calc(0.38 + var(--sp, 0.5) * 0.32);
+}
+
+:root[data-scroll-ready="true"] [data-scroll-section] [data-scroll-glow="a"] {
+  translate: calc(var(--sc, 0) * -54px) calc(var(--sc, 0) * 68px);
+  scale: calc(0.9 + var(--sp, 0.5) * 0.24);
+  will-change: translate, scale;
+}
+
+:root[data-scroll-ready="true"] [data-scroll-section] [data-scroll-glow="b"] {
+  translate: calc(var(--sc, 0) * 54px) calc(var(--sc, 0) * -68px);
+  scale: calc(1.14 - var(--sp, 0.5) * 0.22);
+  will-change: translate, scale;
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item] {
+  translate: 0 calc((1 - var(--enter, 1)) * 34px + var(--travel, 0) * -14px);
+  scale: calc(0.96 + var(--enter, 1) * 0.04 - var(--exit, 0) * 0.025);
+  opacity: calc(var(--enter, 1) * (1 - var(--exit, 0) * 0.45));
+  will-change: translate, scale, opacity;
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="headline"] {
+  translate: 0 calc((1 - var(--enter, 1)) * 44px + var(--travel, 0) * -22px);
+  scale: calc(0.95 + var(--enter, 1) * 0.05 - var(--exit, 0) * 0.02);
+  opacity: calc(var(--enter, 1) * (1 - var(--exit, 0) * 0.5));
+  filter: blur(calc((1 - var(--enter, 1)) * 6px));
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="scale"] {
+  translate: 0 calc((1 - var(--enter, 1)) * 28px + var(--travel, 0) * -12px);
+  scale: calc(0.9 + var(--enter, 1) * 0.1 - var(--exit, 0) * 0.03);
+  opacity: calc(var(--enter, 1) * (1 - var(--exit, 0) * 0.4));
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="right"] {
+  translate: calc((1 - var(--enter, 1)) * 28px + var(--travel, 0) * -10px)
+    calc((1 - var(--enter, 1)) * 18px + var(--travel, 0) * -14px);
+  scale: calc(0.95 + var(--enter, 1) * 0.05);
+  opacity: calc(var(--enter, 1) * (1 - var(--exit, 0) * 0.45));
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="panel-left"] {
+  translate: calc((1 - var(--enter, 1)) * -28px)
+    calc((1 - var(--enter, 1)) * 32px + var(--travel, 0) * -18px);
+  scale: calc(0.95 + var(--enter, 1) * 0.05 - var(--exit, 0) * 0.025);
+  opacity: calc(var(--enter, 1) * (1 - var(--exit, 0) * 0.4));
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="panel-right"] {
+  translate: calc((1 - var(--enter, 1)) * 28px)
+    calc((1 - var(--enter, 1)) * 36px + var(--travel, 0) * -28px);
+  scale: calc(0.95 + var(--enter, 1) * 0.05 - var(--exit, 0) * 0.025);
+  opacity: calc(var(--enter, 1) * (1 - var(--exit, 0) * 0.4));
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="row"] {
+  translate: calc((1 - var(--enter, 1)) * -18px)
+    calc((1 - var(--enter, 1)) * 10px + var(--travel, 0) * -5px);
+  scale: 1;
+  opacity: var(--enter, 1);
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item] [data-scroll-item] {
+  opacity: var(--enter, 1);
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="card"] {
+  translate: 0 calc((1 - var(--enter, 1)) * 38px + var(--travel, 0) * -16px);
+  scale: calc(0.92 + var(--enter, 1) * 0.08 - var(--exit, 0) * 0.03);
+  opacity: calc(var(--enter, 1) * (1 - var(--exit, 0) * 0.45));
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="card-left"] {
+  translate: calc((1 - var(--enter, 1)) * -20px)
+    calc((1 - var(--enter, 1)) * 42px + var(--travel, 0) * -14px);
+  scale: calc(0.94 + var(--enter, 1) * 0.06 - var(--exit, 0) * 0.025);
+  opacity: calc(var(--enter, 1) * (1 - var(--exit, 0) * 0.45));
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="card-right"] {
+  translate: calc((1 - var(--enter, 1)) * 20px)
+    calc((1 - var(--enter, 1)) * 48px + var(--travel, 0) * -26px);
+  scale: calc(0.94 + var(--enter, 1) * 0.06 - var(--exit, 0) * 0.025);
+  opacity: calc(var(--enter, 1) * (1 - var(--exit, 0) * 0.45));
+}
+
+:root[data-scroll-ready="true"] [data-scroll-item="wordmark"] {
+  translate: 0 calc((1 - var(--enter, 1)) * 48px + var(--travel, 0) * -18px);
+  scale: calc(0.9 + var(--enter, 1) * 0.1);
+  opacity: calc(0.15 + var(--enter, 1) * 0.85);
+}
+
+@media (max-width: 767px) {
+  :root[data-scroll-ready="true"] [data-scroll-item="right"],
+  :root[data-scroll-ready="true"] [data-scroll-item="panel-left"],
+  :root[data-scroll-ready="true"] [data-scroll-item="panel-right"],
+  :root[data-scroll-ready="true"] [data-scroll-item="card-left"],
+  :root[data-scroll-ready="true"] [data-scroll-item="card-right"] {
+    translate: 0 calc((1 - var(--enter, 1)) * 34px + var(--travel, 0) * -14px);
+  }
+}
+
+/* Nested continuous parallax inside cards & containers */
+:root[data-scroll-ready="true"] .about-stat-val {
+  translate: 0 calc(var(--travel, 0) * -8px);
+}
+
+:root[data-scroll-ready="true"] .about-stat-label {
+  translate: 0 calc(var(--travel, 0) * -4px);
+}
+
+:root[data-scroll-ready="true"] .skill-ring-wrap {
+  translate: 0 calc(var(--travel, 0) * -6px);
+}
+
+:root[data-scroll-ready="true"] .skill-icon-img {
+  scale: calc(0.78 + var(--enter, 1) * 0.22);
+}
+
+:root[data-scroll-ready="true"] .skill-name {
+  translate: 0 calc(var(--travel, 0) * -4px);
+}
+
+:root[data-scroll-ready="true"] .skill-sub {
+  translate: 0 calc(var(--travel, 0) * -6px);
+}
+
+:root[data-scroll-ready="true"] .skill-badge {
+  translate: 0 calc(var(--travel, 0) * -8px);
+  scale: calc(0.88 + var(--enter, 1) * 0.12);
+}
+
+:root[data-scroll-ready="true"] .project-thumb img {
+  translate: 0 calc(var(--travel, 0) * 18px);
+  scale: calc(1.14 - var(--enter, 1) * 0.02);
+}
+
+:root[data-scroll-ready="true"] .project-chips {
+  translate: 0 calc(var(--travel, 0) * -5px);
+}
+
+:root[data-scroll-ready="true"] .project-title {
+  translate: 0 calc(var(--travel, 0) * -8px);
+}
+
+:root[data-scroll-ready="true"] .project-desc {
+  translate: 0 calc(var(--travel, 0) * -10px);
+}
+
+:root[data-scroll-ready="true"] .project-footer {
+  translate: 0 calc(var(--travel, 0) * -12px);
+}
+
+:root[data-scroll-ready="true"] .flex-carousel__caption {
+  translate: 0 calc(var(--travel, 0) * -14px);
+}
+
+:root[data-scroll-ready="true"] .ct-progress-fill {
+  transform-origin: left;
+  transform: scaleX(var(--enter, 1));
 }

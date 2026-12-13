@@ -112,11 +112,18 @@ export default function HeroStage() {
     const stage = stageRef.current;
     if (!track || !stage) return;
 
-    const updateScrollVars = () => {
+    let rafId = 0;
+    let curP = 0;
+    let targetP = 0;
+    let initialized = false;
+
+    const readTarget = () => {
       const rect = track.getBoundingClientRect();
       const scrollable = Math.max(track.offsetHeight - window.innerHeight, 1);
-      const p = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+      targetP = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+    };
 
+    const applyVars = (p: number) => {
       const bgo = Math.min(1, p * 1.38);
       const sx = `${(p * 120).toFixed(1)}px`;
       const cty = `${(p * 125).toFixed(1)}px`;
@@ -130,12 +137,40 @@ export default function HeroStage() {
       stage.style.setProperty("--fade", fade);
     };
 
-    updateScrollVars();
-    window.addEventListener("scroll", updateScrollVars, { passive: true });
-    window.addEventListener("resize", updateScrollVars);
+    const tick = () => {
+      rafId = 0;
+      readTarget();
+      if (!initialized) {
+        curP = targetP;
+        initialized = true;
+      } else {
+        curP += (targetP - curP) * 0.18;
+      }
+
+      if (Math.abs(targetP - curP) < 0.0004) {
+        curP = targetP;
+      }
+
+      applyVars(curP);
+
+      if (Math.abs(targetP - curP) >= 0.0004) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const scheduleTick = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    tick();
+    window.addEventListener("scroll", scheduleTick, { passive: true });
+    window.addEventListener("resize", scheduleTick);
     return () => {
-      window.removeEventListener("scroll", updateScrollVars);
-      window.removeEventListener("resize", updateScrollVars);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleTick);
+      window.removeEventListener("resize", scheduleTick);
     };
   }, []);
 
@@ -312,11 +347,15 @@ export default function HeroStage() {
               }
             }}
           >
-            <canvas className="hero-portrait-canvas" ref={canvasRef} />
+            <div className="hero-portrait-reveal">
+              <canvas className="hero-portrait-canvas" ref={canvasRef} />
+            </div>
           </div>
         </div>
 
-        <h1 className="hero-wordmark">{SITE_CONFIG.firstName}</h1>
+        <h1 className="hero-wordmark">
+          <span className="hero-wordmark-inner">{SITE_CONFIG.firstName}</span>
+        </h1>
       </div>
     </section>
   );

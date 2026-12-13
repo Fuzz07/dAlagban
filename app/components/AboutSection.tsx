@@ -2,11 +2,17 @@ import { ABOUT_CONTENT, SITE_CONFIG } from "../data/portfolio";
 
 export default function AboutSection() {
   return (
-    <section aria-labelledby="about-heading" className="about-section" id="about">
+    <section
+      aria-labelledby="about-heading"
+      className="about-section"
+      data-scroll-section=""
+      id="about"
+    >
       <div aria-hidden="true" className="sec-dots" />
       <div
         aria-hidden="true"
         className="ambient-glow"
+        data-scroll-glow="a"
         style={{
           top: "-8rem",
           right: "-8rem",
@@ -18,6 +24,7 @@ export default function AboutSection() {
       <div
         aria-hidden="true"
         className="ambient-glow"
+        data-scroll-glow="b"
         style={{
           bottom: "-10rem",
           left: "-10rem",
@@ -28,7 +35,11 @@ export default function AboutSection() {
       />
 
       <div className="container-6xl">
-        <h2 className="about-title" id="about-heading">
+        <h2
+          className="about-title"
+          data-scroll-item="headline"
+          id="about-heading"
+        >
           {ABOUT_CONTENT.headlineLead}{" "}
           <span className="accent-italic">{ABOUT_CONTENT.headlineAccent}</span>
         </h2>
@@ -37,20 +48,34 @@ export default function AboutSection() {
           <div>
             <div className="about-paragraphs">
               {ABOUT_CONTENT.paragraphs.map((text, idx) => (
-                <p key={idx}>{text}</p>
+                <p
+                  data-scroll-item="rise"
+                  data-scroll-stagger={idx}
+                  key={idx}
+                >
+                  {text}
+                </p>
               ))}
             </div>
 
             <div className="about-stats">
-              {ABOUT_CONTENT.stats.map((item) => (
-                <div key={item.label}>
+              {ABOUT_CONTENT.stats.map((item, idx) => (
+                <div
+                  data-scroll-item="scale"
+                  data-scroll-stagger={idx}
+                  key={item.label}
+                >
                   <span className="about-stat-val">{item.value}</span>
                   <span className="about-stat-label">{item.label}</span>
                 </div>
               ))}
             </div>
 
-            <div className="about-actions">
+            <div
+              className="about-actions"
+              data-scroll-item="rise"
+              data-scroll-stagger="1"
+            >
               <a className="pill-btn pill-btn--white" href="#work">
                 <span>View projects</span>
                 <span aria-hidden="true">→</span>
@@ -69,7 +94,11 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <aside aria-label="Profile overview" className="profile-card">
+          <aside
+            aria-label="Profile overview"
+            className="profile-card"
+            data-scroll-item="panel-right"
+          >
             <div className="profile-card-head">
               <span>PROFILE</span>
               <span className="profile-available">
@@ -78,8 +107,13 @@ export default function AboutSection() {
               </span>
             </div>
             <dl className="profile-dl">
-              {ABOUT_CONTENT.profile.map((row) => (
-                <div className="profile-row" key={row.key}>
+              {ABOUT_CONTENT.profile.map((row, idx) => (
+                <div
+                  className="profile-row"
+                  data-scroll-item="row"
+                  data-scroll-stagger={idx}
+                  key={row.key}
+                >
                   <dt>{row.key}</dt>
                   <dd>{row.value}</dd>
                 </div>

@@ -126,9 +126,11 @@ export default function WebGLGallery() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragging, setDragging] = useState(false);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const targetPosRef = useRef(0);
   const currentPosRef = useRef(0);
+  const scrollCenterRef = useRef(0);
   const dragStateRef = useRef({
     active: false,
     startX: 0,
@@ -269,6 +271,19 @@ export default function WebGLGallery() {
       currentPosRef.current = next;
       const velocity = Math.abs(tgt - next);
 
+      let targetSc = 0;
+      const secEl = sectionRef.current;
+      if (secEl) {
+        const rect = secEl.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const sp = Math.min(Math.max((vh - rect.top) / (rect.height + vh), 0), 1);
+        targetSc = sp * 2 - 1;
+      }
+      const prevSc = scrollCenterRef.current;
+      const sc = prevSc + (targetSc - prevSc) * 0.12;
+      scrollCenterRef.current = sc;
+      const scrollVelocity = Math.abs(targetSc - sc);
+
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
 
@@ -283,16 +298,20 @@ export default function WebGLGallery() {
       gl.uniform1f(uCardH, cardH);
       gl.uniform1f(uAspect, viewAspect);
       gl.uniform1f(uCardAspect, cardAspect);
-      gl.uniform1f(uBend, isMobile ? 0.14 : 0.24);
-      gl.uniform1f(uChroma, Math.min(0.022, 0.008 + velocity * 0.014));
+      gl.uniform1f(uBend, (isMobile ? 0.14 : 0.24) + Math.abs(sc) * 0.12);
+      gl.uniform1f(
+        uChroma,
+        Math.min(0.026, 0.008 + velocity * 0.014 + scrollVelocity * 0.025),
+      );
 
       for (let i = 0; i < total; i += 1) {
         let rel = i - next;
         if (rel > total / 2) rel -= total;
         if (rel < -total / 2) rel += total;
-        if (Math.abs(rel) > 2.4) continue;
+        const driftedRel = rel + sc * 0.24;
+        if (Math.abs(driftedRel) > 2.6) continue;
 
-        gl.uniform1f(uOffsetX, rel * spacing);
+        gl.uniform1f(uOffsetX, driftedRel * spacing);
         gl.uniform1f(uTexAspect, textures[i].aspect);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, textures[i].tex);
@@ -365,13 +384,27 @@ export default function WebGLGallery() {
   const digitTwo = String(activeIndex + 1).padStart(2, "0");
 
   return (
-    <section aria-labelledby="gallery-heading" className="gallery-section" id="gallery">
+    <section
+      aria-labelledby="gallery-heading"
+      className="gallery-section"
+      data-scroll-section=""
+      id="gallery"
+      ref={sectionRef}
+    >
       <div className="container-6xl">
         <header className="sec-header">
-          <h2 className="sec-title" id="gallery-heading">
+          <h2
+            className="sec-title"
+            data-scroll-item="headline"
+            id="gallery-heading"
+          >
             Work in <span className="accent-italic">Frames</span>
           </h2>
-          <p className="sec-sub">
+          <p
+            className="sec-sub"
+            data-scroll-item="rise"
+            data-scroll-stagger="1"
+          >
             A closer look at the interfaces, notebooks, and experiments behind
             the builds.
           </p>
@@ -381,6 +414,7 @@ export default function WebGLGallery() {
       <div
         aria-label="Interactive gallery carousel — drag, click edges, or use arrow keys"
         className="flex-carousel"
+        data-scroll-item="scale"
         onKeyDown={handleKeyDown}
         role="region"
         tabIndex={0}

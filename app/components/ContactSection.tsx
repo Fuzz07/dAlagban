@@ -36,11 +36,17 @@ export default function ContactSection() {
     : "#";
 
   return (
-    <section aria-labelledby="contact-heading" className="ct-section" id="contact">
+    <section
+      aria-labelledby="contact-heading"
+      className="ct-section"
+      data-scroll-section=""
+      id="contact"
+    >
       <div aria-hidden="true" className="sec-dots" />
       <div
         aria-hidden="true"
         className="ambient-glow"
+        data-scroll-glow="a"
         style={{
           top: "-6rem",
           right: "-8rem",
@@ -52,6 +58,7 @@ export default function ContactSection() {
       <div
         aria-hidden="true"
         className="ambient-glow"
+        data-scroll-glow="b"
         style={{
           bottom: "-8rem",
           left: "-8rem",
@@ -63,11 +70,21 @@ export default function ContactSection() {
 
       <div className="container-6xl">
         <header className="sec-header">
-          <h2 className="sec-title" id="contact-heading" style={{ color: "#ffffff" }}>
+          <h2
+            className="sec-title"
+            data-scroll-item="headline"
+            id="contact-heading"
+            style={{ color: "#ffffff" }}
+          >
             Let&apos;s build{" "}
             <span className="accent-italic">something intelligent.</span>
           </h2>
-          <p className="sec-sub" style={{ color: "rgba(255,255,255,0.56)" }}>
+          <p
+            className="sec-sub"
+            data-scroll-item="rise"
+            data-scroll-stagger="1"
+            style={{ color: "rgba(255,255,255,0.56)" }}
+          >
             Have a model to train, an agent to ship, or an idea to
             pressure-test? Send a message — I read every one myself.
           </p>
@@ -75,7 +92,7 @@ export default function ContactSection() {
 
         <div className="ct-grid">
           <div>
-            <div className="ct-console">
+            <div className="ct-console" data-scroll-item="panel-left">
               <div className="ct-console-head">
                 <div aria-hidden="true" className="ct-lights">
                   <span style={{ background: "#ff5f57" }} />
@@ -91,7 +108,12 @@ export default function ContactSection() {
 
               <div aria-label="Inference pipeline telemetry" className="ct-console-body">
                 {INFERENCE_LOGS.map((line, idx) => (
-                  <div className="ct-log-line" key={`${line.tag}-${idx}`}>
+                  <div
+                    className="ct-log-line"
+                    data-scroll-item="row"
+                    data-scroll-stagger={(idx * 0.45).toFixed(2)}
+                    key={`${line.tag}-${idx}`}
+                  >
                     <span className={`ct-tag ct-tag--${line.tone}`}>
                       [{line.tag}]
                     </span>
@@ -113,18 +135,26 @@ export default function ContactSection() {
               </div>
             </div>
 
-            <div className="ct-meta-block">
+            <div className="ct-meta-block" data-scroll-item="rise">
               <h3 className="ct-meta-heading">Analyzing your request...</h3>
               <p className="ct-meta-copy">
                 While the pipeline warms up, tell me what you are building. The
                 more context you give, the better the answer.
               </p>
 
-              <div className="ct-meta-row">
+              <div
+                className="ct-meta-row"
+                data-scroll-item="row"
+                data-scroll-stagger="0"
+              >
                 <span>RESPONSE TIME</span>
                 <span>{SITE_CONFIG.responseTime}</span>
               </div>
-              <div className="ct-meta-row">
+              <div
+                className="ct-meta-row"
+                data-scroll-item="row"
+                data-scroll-stagger="1"
+              >
                 <span>AVAILABILITY</span>
                 <span className="ct-avail-pill">
                   <span aria-hidden="true" className="ct-avail-dot" />
@@ -134,10 +164,14 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <div className="ct-card">
+          <div className="ct-card" data-scroll-item="panel-right">
             <div aria-hidden="true" className="ct-card__scan" />
             <form className="ct-form" onSubmit={handleSubmit}>
-              <div className="ct-row-2">
+              <div
+                className="ct-row-2"
+                data-scroll-item="rise"
+                data-scroll-stagger="0"
+              >
                 <div className="ct-field">
                   <input
                     autoComplete="name"
@@ -167,7 +201,11 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="ct-field">
+              <div
+                className="ct-field"
+                data-scroll-item="rise"
+                data-scroll-stagger="1"
+              >
                 <span className="ct-select-label">SUBJECT</span>
                 <select
                   aria-label="Subject"
@@ -189,7 +227,11 @@ export default function ContactSection() {
                 </span>
               </div>
 
-              <div className="ct-field">
+              <div
+                className="ct-field"
+                data-scroll-item="rise"
+                data-scroll-stagger="2"
+              >
                 <textarea
                   className="ct-textarea"
                   id="ct-message"
@@ -203,7 +245,12 @@ export default function ContactSection() {
                 </label>
               </div>
 
-              <button className="ct-submit" type="submit">
+              <button
+                className="ct-submit"
+                data-scroll-item="rise"
+                data-scroll-stagger="3"
+                type="submit"
+              >
                 <span>Send message</span>
                 <span aria-hidden="true" className="ct-submit-icon">
                   <svg

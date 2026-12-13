@@ -21,7 +21,7 @@ export interface GalleryFrame {
   title: string;
   subtitle: string;
   image: string;
-}
+} 
 
 export const SITE_CONFIG = {
   fullName: "Dave Alagban",

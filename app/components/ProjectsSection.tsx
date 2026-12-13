@@ -2,14 +2,27 @@ import { PROJECTS, SITE_CONFIG } from "../data/portfolio";
 
 export default function ProjectsSection() {
   return (
-    <section aria-labelledby="work-heading" className="work-section" id="work">
+    <section
+      aria-labelledby="work-heading"
+      className="work-section"
+      data-scroll-section=""
+      id="work"
+    >
       <div className="container-6xl">
         <div className="work-header-row">
           <header className="sec-header">
-            <h2 className="sec-title" id="work-heading">
+            <h2
+              className="sec-title"
+              data-scroll-item="headline"
+              id="work-heading"
+            >
               Selected <span className="accent-italic">Builds</span>
             </h2>
-            <p className="sec-sub">
+            <p
+              className="sec-sub"
+              data-scroll-item="rise"
+              data-scroll-stagger="1"
+            >
               Production RAG engines, multi-agent systems, and fine-tuned models
               built from scratch.
             </p>
@@ -17,6 +30,8 @@ export default function ProjectsSection() {
 
           <a
             className="github-pill"
+            data-scroll-item="right"
+            data-scroll-stagger="1"
             href={SITE_CONFIG.githubUrl}
             rel="noopener noreferrer"
             target="_blank"
@@ -29,8 +44,13 @@ export default function ProjectsSection() {
         </div>
 
         <div className="projects-grid">
-          {PROJECTS.map((project) => (
-            <article className="project-card" key={project.id}>
+          {PROJECTS.map((project, idx) => (
+            <article
+              className="project-card"
+              data-scroll-item={idx % 2 === 0 ? "card-left" : "card-right"}
+              data-scroll-stagger={idx % 2}
+              key={project.id}
+            >
               <a
                 className="project-link-wrap"
                 href={project.href}
