@@ -126,9 +126,9 @@ export default function MusicPlayer() {
       audioRef.current
         .play()
         .then(() => setPlaying(true))
-        .catch(() => {
-          startSynthPad();
-          setPlaying(true);
+        .catch((error: unknown) => {
+          console.error("Unable to play the configured music file.", error);
+          setPlaying(false);
         });
     } else {
       startSynthPad();

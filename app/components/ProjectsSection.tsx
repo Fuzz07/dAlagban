@@ -56,7 +56,11 @@ export default function ProjectsSection() {
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-desc">{project.description}</p>
                   <div className="project-footer">
-                    <span>VIEW REPOSITORY</span>
+                    <span>
+                      {project.href.includes("github.com")
+                        ? "VIEW REPOSITORY"
+                        : "VIEW LIVE SYSTEM"}
+                    </span>
                     <span aria-hidden="true" className="project-arrow">
                       →
                     </span>

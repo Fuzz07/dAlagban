@@ -41,7 +41,7 @@ export const SITE_CONFIG = {
    * and set portraitImage: "/portrait.png" to replace the studio vector portrait.
    */
   portraitImage: "" as string,
-  musicSrc: "/music.mp3",
+  musicSrc: "/music-playback.mp3",
   year: "2026",
 } as const;
 
@@ -71,7 +71,7 @@ export const ABOUT_CONTENT = {
   stats: [
     { value: "100+", label: "MODELS TRAINED" },
     { value: "20+", label: "TOOLS & FRAMEWORKS" },
-    { value: "6", label: "FEATURED BUILDS" },
+    { value: "7", label: "FEATURED BUILDS" },
   ],
   profile: [
     { key: "ROLE", value: "AI / ML Engineer" },
@@ -150,13 +150,22 @@ export const SKILLS: SkillItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "supreme-student-council",
+    title: "Supreme Student Council Transparency System",
+    description:
+      "Official MCC platform for transparent budget allocation, project proposals, secure elections, and student engagement.",
+    tags: ["Student Governance", "Transparency", "Full-Stack System"],
+    image: "https://mccsupremestudentcouncil.com/assets/images/baner_landingpage.jpg",
+    href: "https://mccsupremestudentcouncil.com",
+  },
+  {
     id: "llm-finetuning",
     title: "LLM Fine-Tuning",
     description:
       "Fine-tuned Qwen2.5-0.5B-Instruct for Python code generation with LoRA (PEFT) on CPU — adapter published to the Hugging Face Hub.",
     tags: ["LLM", "LoRA / PEFT", "Hugging Face"],
     image: "/projects/llm-finetuning.svg",
-    href: "https://github.com/davealagban",
+    href: "https://github.com/Fuzz07",
   },
   {
     id: "research-mind",
@@ -165,7 +174,7 @@ export const PROJECTS: ProjectItem[] = [
       "Multi-agent research system using LangChain, live web scraping, and writer-critic feedback loops for source-grounded reports.",
     tags: ["LangChain", "Multi-Agent", "RAG"],
     image: "/projects/research-mind.svg",
-    href: "https://github.com/davealagban",
+    href: "https://github.com/Fuzz07",
   },
   {
     id: "nexus-ai",
@@ -174,7 +183,7 @@ export const PROJECTS: ProjectItem[] = [
       "Conversational meeting intelligence with Whisper transcription, RAG retrieval, and Mistral map-reduce summarisation for multi-format insight.",
     tags: ["Whisper", "RAG", "Mistral"],
     image: "/projects/nexus-ai.svg",
-    href: "https://github.com/davealagban",
+    href: "https://github.com/Fuzz07",
   },
   {
     id: "docuchat",
@@ -183,7 +192,7 @@ export const PROJECTS: ProjectItem[] = [
       "Conversational PDF assistant powered by RAG, ChromaDB, and Mistral models for grounded document question answering.",
     tags: ["RAG", "ChromaDB", "Mistral"],
     image: "/projects/docuchat.svg",
-    href: "https://github.com/davealagban",
+    href: "https://github.com/Fuzz07",
   },
   {
     id: "inferno-engine",
@@ -192,7 +201,7 @@ export const PROJECTS: ProjectItem[] = [
       "Sequence modeling and intent classification engine blending bidirectional LSTM memory with Transformer attention layers.",
     tags: ["NLP", "LSTM", "Transformers"],
     image: "/projects/inferno-engine.svg",
-    href: "https://github.com/davealagban",
+    href: "https://github.com/Fuzz07",
   },
   {
     id: "brain-tumor",
@@ -201,7 +210,7 @@ export const PROJECTS: ProjectItem[] = [
       "Medical imaging classifier built with PyTorch convolutional neural networks for multi-class MRI scan triage and heatmap attribution.",
     tags: ["CNN", "Computer Vision", "PyTorch"],
     image: "/projects/brain-tumor.svg",
-    href: "https://github.com/davealagban",
+    href: "https://github.com/Fuzz07",
   },
 ];
 
