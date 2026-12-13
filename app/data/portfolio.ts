@@ -155,7 +155,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Official MCC platform for transparent budget allocation, project proposals, secure elections, and student engagement.",
     tags: ["Student Governance", "Transparency", "Full-Stack System"],
-    image: "https://mccsupremestudentcouncil.com/assets/images/baner_landingpage.jpg",
+    image: "/images/image.png",
     href: "https://mccsupremestudentcouncil.com",
   },
   {
