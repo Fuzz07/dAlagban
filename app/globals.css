@@ -2490,6 +2490,18 @@ textarea:focus-visible {
   cursor: not-allowed;
 }
 
+.ct-msg-prompt--handoff {
+  border-color: rgba(199, 92, 16, 0.45);
+  background: rgba(199, 92, 16, 0.16);
+  color: #fed7aa;
+}
+
+.ct-msg-prompt--handoff:hover:not(:disabled) {
+  background: rgba(199, 92, 16, 0.28);
+  border-color: rgba(251, 146, 60, 0.72);
+  color: #ffffff;
+}
+
 .ct-msg-composer {
   display: flex;
   align-items: flex-end;

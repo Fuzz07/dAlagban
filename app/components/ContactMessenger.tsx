@@ -29,12 +29,12 @@ interface ContactMessengerProps {
 
 const STORAGE_KEY = "portfolio-direct-chat-v1";
 
-const QUICK_PROMPTS = [
+const DEFAULT_PROMPTS = [
   "What projects have you built?",
   "What's your core AI/ML stack?",
   "Are you open to opportunities?",
   "How can I reach Dave directly?",
-] as const;
+];
 
 function formatTime(date = new Date()): string {
   return date.toLocaleTimeString([], {
@@ -59,6 +59,9 @@ export default function ContactMessenger({
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     createWelcomeMessage(),
   ]);
+  const [prompts, setPrompts] = useState<string[]>(DEFAULT_PROMPTS);
+  const [suggestHandoff, setSuggestHandoff] = useState(false);
+  const [engineLabel, setEngineLabel] = useState("AI Assistant");
   const [input, setInput] = useState("");
   const [guestName, setGuestName] = useState("");
   const [editingName, setEditingName] = useState(false);
@@ -150,7 +153,10 @@ export default function ContactMessenger({
       const data = (await res.json()) as {
         reply?: string;
         topic?: string;
+        suggestions?: string[];
+        suggestHandoff?: boolean;
         mode?: string;
+        model?: string;
         latencyMs?: number;
         error?: string;
       };
@@ -171,10 +177,20 @@ export default function ContactMessenger({
         },
       ]);
 
+      if (Array.isArray(data.suggestions) && data.suggestions.length > 0) {
+        setPrompts(data.suggestions);
+      }
+      setSuggestHandoff(Boolean(data.suggestHandoff));
+      if (data.mode === "openai") {
+        setEngineLabel(`OpenAI · ${data.model || "gpt-4o-mini"}`);
+      } else {
+        setEngineLabel("Portfolio RAG");
+      }
+
       onTelemetry?.({
-        tag: data.mode === "gemini" ? "LLM" : "RAG",
-        tone: "purple",
-        text: `topic ${data.topic || "general"} · ${data.latencyMs ?? 12}ms`,
+        tag: data.mode === "openai" ? "OPENAI" : "RAG",
+        tone: data.mode === "openai" ? "orange" : "purple",
+        text: `${data.model ? `${data.model} · ` : ""}${data.topic || "general"} · ${data.latencyMs ?? 12}ms`,
       });
     } catch {
       setMessages((prev) => [
@@ -211,6 +227,8 @@ export default function ContactMessenger({
   const handleClear = () => {
     const welcome = createWelcomeMessage();
     setMessages([welcome]);
+    setPrompts(DEFAULT_PROMPTS);
+    setSuggestHandoff(false);
     onTelemetry?.({
       tag: "INFO",
       tone: "slate",
@@ -243,7 +261,7 @@ export default function ContactMessenger({
               <span className="ct-msg-badge">LIVE CHAT</span>
             </div>
             <p className="ct-msg-status">
-              Active now · Direct guest messenger
+              Active now · {engineLabel}
             </p>
           </div>
         </div>
@@ -347,7 +365,7 @@ export default function ContactMessenger({
       </div>
 
       <div className="ct-msg-prompts" aria-label="Suggested chat prompts">
-        {QUICK_PROMPTS.map((prompt) => (
+        {prompts.map((prompt) => (
           <button
             className="ct-msg-prompt"
             disabled={sending}
@@ -358,6 +376,15 @@ export default function ContactMessenger({
             {prompt}
           </button>
         ))}
+        {suggestHandoff && hasGuestMessages && (
+          <button
+            className="ct-msg-prompt ct-msg-prompt--handoff"
+            onClick={handleForwardChat}
+            type="button"
+          >
+            Forward chat to Dave ↗
+          </button>
+        )}
       </div>
 
       <form className="ct-msg-composer" onSubmit={handleSubmit}>
