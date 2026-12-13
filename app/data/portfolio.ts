@@ -41,7 +41,7 @@ export const SITE_CONFIG = {
    * and set portraitImage: "/portrait.png" to replace the studio vector portrait.
    */
   portraitImage: "" as string,
-  musicSrc: "",
+  musicSrc: "/music.mp3",
   year: "2026",
 } as const;
 
