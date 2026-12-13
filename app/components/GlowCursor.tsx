@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 interface TrailPoint {
   x: number;
   y: number;
-  alpha: number;
+  life: number;
 }
 
 export default function GlowCursor() {
@@ -47,8 +47,6 @@ export default function GlowCursor() {
         pointer.y = e.clientY;
         pointer.active = true;
       }
-      trail.push({ x: e.clientX, y: e.clientY, alpha: 0.42 });
-      if (trail.length > 16) trail.shift();
     };
 
     const onLeave = () => {
@@ -59,40 +57,62 @@ export default function GlowCursor() {
       ctx.clearRect(0, 0, width, height);
 
       if (pointer.active) {
-        pointer.x += (pointer.tx - pointer.x) * 0.24;
-        pointer.y += (pointer.ty - pointer.y) * 0.24;
+        pointer.x += (pointer.tx - pointer.x) * 0.3;
+        pointer.y += (pointer.ty - pointer.y) * 0.3;
 
-        const mainGrad = ctx.createRadialGradient(
-          pointer.x,
-          pointer.y,
-          0,
-          pointer.x,
-          pointer.y,
-          44,
-        );
-        mainGrad.addColorStop(0, "rgba(102, 0, 255, 0.22)");
-        mainGrad.addColorStop(0.55, "rgb(98, 0, 255)");
-        mainGrad.addColorStop(1, "rgba(98, 26, 207, 0.54)");
-        ctx.fillStyle = mainGrad;
-        ctx.beginPath();
-        ctx.arc(pointer.x, pointer.y, 44, 0, Math.PI * 2);
-        ctx.fill();
+        const lastPoint = trail[trail.length - 1];
+        if (
+          !lastPoint ||
+          Math.hypot(pointer.x - lastPoint.x, pointer.y - lastPoint.y) > 2
+        ) {
+          trail.push({ x: pointer.x, y: pointer.y, life: 1 });
+        }
       }
 
       for (let i = trail.length - 1; i >= 0; i -= 1) {
         const pt = trail[i];
-        pt.alpha *= 0.87;
-        if (pt.alpha < 0.02) {
+        pt.life *= 0.965;
+        if (pt.life < 0.035) {
           trail.splice(i, 1);
-          continue;
         }
-        const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 26);
-        g.addColorStop(0, `rgba(112, 65, 181, ${pt.alpha * 0.28})`);
-        g.addColorStop(1, "rgba(111, 65, 181, 0.89)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 26, 0, Math.PI * 2);
-        ctx.fill();
+      }
+
+      if (trail.length > 1) {
+        const start = trail[0];
+        const end = trail[trail.length - 1];
+        const gradient = ctx.createLinearGradient(start.x, start.y, end.x, end.y);
+        gradient.addColorStop(0, "rgba(112, 65, 181, 0)");
+        gradient.addColorStop(0.38, "rgba(112, 65, 181, 0.28)");
+        gradient.addColorStop(0.78, "rgba(199, 92, 16, 0.7)");
+        gradient.addColorStop(1, "rgba(255, 255, 255, 0.88)");
+
+        const drawTrail = (lineWidth: number, color: CanvasGradient | string) => {
+          ctx.beginPath();
+          ctx.moveTo(trail[0].x, trail[0].y);
+          for (let i = 1; i < trail.length - 1; i += 1) {
+            const current = trail[i];
+            const next = trail[i + 1];
+            ctx.quadraticCurveTo(
+              current.x,
+              current.y,
+              (current.x + next.x) / 2,
+              (current.y + next.y) / 2,
+            );
+          }
+          ctx.lineTo(end.x, end.y);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lineWidth;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.stroke();
+        };
+
+        const tailFade = trail[0].life;
+        ctx.globalAlpha = tailFade;
+        drawTrail(20, "rgba(112, 65, 181, 0.12)");
+        drawTrail(8, gradient);
+        drawTrail(2, "rgba(255, 255, 255, 0.72)");
+        ctx.globalAlpha = 1;
       }
 
       rafId = window.requestAnimationFrame(render);
