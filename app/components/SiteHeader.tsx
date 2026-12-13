@@ -8,6 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { NAV_ITEMS, SITE_CONFIG } from "../data/portfolio";
+import ThemeControl from "./ThemeControl";
 
 interface PillRect {
   left: number;
@@ -162,6 +163,8 @@ export default function SiteHeader() {
         </nav>
 
         <div className="header-right">
+          <ThemeControl />
+
           <a
             className="sb"
             href="#contact"

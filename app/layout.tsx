@@ -23,8 +23,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html data-theme="system" lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+  var theme = localStorage.getItem("portfolio-theme");
+  if (theme === "light" || theme === "dark" || theme === "system") {
+    document.documentElement.dataset.theme = theme;
+  }
+} catch {
+  document.documentElement.dataset.theme = "system";
+}`,
+          }}
+        />
         <link href="https://fonts.googleapis.com" rel="preconnect" />
         <link crossOrigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" />
         <link

@@ -30,6 +30,63 @@
   --hero-strong: #0a0a0a;
   --hero-rule: #0a0a0a;
   --hero-aside: #52525b;
+  --header-control-bg: rgba(255, 255, 255, 0.94);
+  --header-control-fg: #18181b;
+  --header-control-border: rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #111114;
+  --page-fg: #f4f4f5;
+  --surface-a: #18181b;
+  --surface-b: #202024;
+  --surface-c: #29292e;
+  --card: #242428;
+  --card-border: rgba(255, 255, 255, 0.09);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  --card-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.34);
+  --title: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --chip-fg: #c4b5fd;
+  --dot: rgba(255, 255, 255, 0.09);
+  --ring-track: #3f3f46;
+  --hero-weak: #71717a;
+  --hero-strong: #f4f4f5;
+  --hero-rule: #f4f4f5;
+  --hero-aside: #d4d4d8;
+  --header-control-bg: rgba(24, 24, 27, 0.94);
+  --header-control-fg: #f4f4f5;
+  --header-control-border: rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --page-bg: #111114;
+    --page-fg: #f4f4f5;
+    --surface-a: #18181b;
+    --surface-b: #202024;
+    --surface-c: #29292e;
+    --card: #242428;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    --card-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.34);
+    --title: #f4f4f5;
+    --muted: #a1a1aa;
+    --faint: #71717a;
+    --chip-fg: #c4b5fd;
+    --dot: rgba(255, 255, 255, 0.09);
+    --ring-track: #3f3f46;
+    --hero-weak: #71717a;
+    --hero-strong: #f4f4f5;
+    --hero-rule: #f4f4f5;
+    --hero-aside: #d4d4d8;
+    --header-control-bg: rgba(24, 24, 27, 0.94);
+    --header-control-fg: #f4f4f5;
+    --header-control-border: rgba(255, 255, 255, 0.14);
+  }
 }
 
 *,
@@ -51,6 +108,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -385,6 +443,44 @@ textarea:focus-visible {
   gap: 0.65rem;
 }
 
+.theme-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 46px;
+  padding: 0 0.78rem;
+  border: 1px solid var(--header-control-border);
+  border-radius: 9999px;
+  background: var(--header-control-bg);
+  color: var(--header-control-fg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+.theme-control select {
+  max-width: 4.5rem;
+  appearance: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-control select option {
+  background: var(--surface-a);
+  color: var(--title);
+}
+
+.theme-control-chevron {
+  pointer-events: none;
+  flex: none;
+}
+
 /* Contact me pill button (.sb) */
 .sb {
   position: relative;
@@ -471,9 +567,9 @@ textarea:focus-visible {
   width: 46px;
   height: 46px;
   border-radius: 9999px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.92);
-  color: #0a0a0a;
+  border: 1px solid var(--header-control-border);
+  background: var(--header-control-bg);
+  color: var(--header-control-fg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
@@ -501,8 +597,9 @@ textarea:focus-visible {
   z-index: 45;
   padding: 0.75rem;
   border-radius: 1.5rem;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--header-control-bg);
+  color: var(--header-control-fg);
+  border: 1px solid var(--header-control-border);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
@@ -542,18 +639,18 @@ textarea:focus-visible {
   border-radius: 1rem;
   font-size: 0.95rem;
   font-weight: 500;
-  color: #3f3f46;
+  color: var(--header-control-fg);
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .header-menu-link:hover {
-  background: rgba(0, 0, 0, 0.05);
-  color: #0a0a0a;
+  background: color-mix(in srgb, var(--header-control-fg) 8%, transparent);
+  color: var(--header-control-fg);
 }
 
 .header-menu-link.is-active {
-  background: #0a0a0a;
-  color: #ffffff;
+  background: var(--header-control-fg);
+  color: var(--header-control-bg);
   font-weight: 600;
 }
 
@@ -1354,8 +1451,8 @@ textarea:focus-visible {
   align-self: flex-start;
   padding: 0.45rem 0.48rem 0.45rem 1.2rem;
   border-radius: 9999px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--card);
+  border: 1px solid var(--card-border);
   color: var(--title);
   font-size: 0.84rem;
   font-weight: 600;
@@ -1507,7 +1604,7 @@ textarea:focus-visible {
    WORK IN FRAMES — WEBGL CAROUSEL (#gallery)
    ========================================================= */
 .gallery-section {
-  background: #ffffff;
+  background: var(--surface-a);
   padding: 6rem 0 5rem;
 }
 
