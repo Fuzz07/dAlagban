@@ -84,7 +84,7 @@ export default function ProjectsSection() {
                     <span>
                       {project.href.includes("github.com")
                         ? "VIEW REPOSITORY"
-                        : "VIEW LIVE SYSTEM"}
+                        : "VIEW LIVE SITE"}
                     </span>
                     <span aria-hidden="true" className="project-arrow">
                       →
@@ -92,6 +92,17 @@ export default function ProjectsSection() {
                   </div>
                 </div>
               </a>
+              {project.liveHref && (
+                <a
+                  className="project-live-link"
+                  href={project.liveHref}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span>VISIT LIVE SITE</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </article>
           ))}
         </div>
