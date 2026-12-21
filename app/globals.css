@@ -1012,8 +1012,8 @@ textarea:focus-visible {
 .hero-copy-text {
   margin: 0;
   font-family: var(--font-display), sans-serif;
-  font-size: 1.1rem;
-  line-height: 1.15;
+  font-size: 1.2rem;
+  line-height: 1.18;
   letter-spacing: -0.035em;
   font-weight: 700;
 }
