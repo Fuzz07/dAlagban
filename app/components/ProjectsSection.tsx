@@ -24,7 +24,7 @@ export default function ProjectsSection() {
               data-scroll-stagger="1"
             >
               Laravel applications and PHP websites built around real workflows,
-              from student services to e-commerce.
+              from original projects to organization contributions.
             </p>
           </header>
 
@@ -72,6 +72,11 @@ export default function ProjectsSection() {
                         {tag}
                       </span>
                     ))}
+                    {project.contributed && (
+                      <span className="project-chip project-chip--contributed">
+                        CONTRIBUTED
+                      </span>
+                    )}
                   </div>
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-desc">{project.description}</p>

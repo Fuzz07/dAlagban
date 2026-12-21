@@ -1629,6 +1629,16 @@ textarea:focus-visible {
   font-weight: 600;
 }
 
+.project-chip--contributed {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: #0f766e;
+}
+
+:root[data-theme="dark"] .project-chip--contributed {
+  color: #6ee7b7;
+}
+
 .project-title {
   margin: 0.9rem 0 0;
   font-family: var(--font-display), sans-serif;

@@ -39,7 +39,7 @@ function buildPortfolioKnowledgeBase(): string {
   ).join("\n");
   const projectSummary = PROJECTS.map(
     (p, i) =>
-      `${i + 1}. ${p.title} [id: ${p.id}] — Tags: ${p.tags.join(", ")}\n   Description: ${p.description}\n   URL: ${p.href}`,
+      `${i + 1}. ${p.title} [id: ${p.id}] — ${p.contributed ? "Organization contribution" : "Personal project"} — Tags: ${p.tags.join(", ")}\n   Description: ${p.description}\n   URL: ${p.href}`,
   ).join("\n");
   const gallerySummary = GALLERY_FRAMES.map(
     (g) => `- ${g.title} (${g.subtitle})`,
@@ -87,9 +87,10 @@ function buildSystemPrompt(guestName?: string): string {
     `RULES & GROUNDING:`,
     `1. Strictly ground factual claims about Dave (projects, metrics, skills, URLs, availability, email) in the PORTFOLIO KNOWLEDGE BASE below. Never invent unverified employers, degrees, prices, or metrics.`,
     `2. You MAY answer general full-stack development questions thoughtfully by connecting them to Dave's verified experience (Laravel applications, PHP storefronts, Blade interfaces, REST APIs, database-backed workflows, and admin tools). Do not claim unverified technologies or project features.`,
-    `3. Keep replies concise and easy to read in a chat bubble (usually 2-5 short sentences or crisp bullets).`,
-    `4. When a guest wants to hire Dave, collaborate, discuss a custom web project, or send a direct message, be proactive: ask 1 concise scoping question (goal/timeline/stack) if helpful, and set "suggestHandoff": true so they can click "Send to Dave" to forward the transcript straight to ${SITE_CONFIG.email}.`,
-    `5. Always respond with a valid JSON object matching this exact schema:`,
+    `3. Clearly distinguish personal projects from organization contributions. For contributed projects, say Dave contributed to the repository; never imply he owns or solely built the whole project.`,
+    `4. Keep replies concise and easy to read in a chat bubble (usually 2-5 short sentences or crisp bullets).`,
+    `5. When a guest wants to hire Dave, collaborate, discuss a custom web project, or send a direct message, be proactive: ask 1 concise scoping question (goal/timeline/stack) if helpful, and set "suggestHandoff": true so they can click "Send to Dave" to forward the transcript straight to ${SITE_CONFIG.email}.`,
+    `6. Always respond with a valid JSON object matching this exact schema:`,
     `{`,
     `  "reply": "string — your natural messenger response",`,
     `  "topic": "string — short tag like projects, skills, laravel, php, hiring, contact, technical, or general",`,
@@ -243,7 +244,7 @@ function generateLocalSmartReply(
   if (directProject) {
     return {
       topic: `project:${directProject.id}`,
-      reply: `${directProject.title} — ${directProject.description}\n\nStack: ${directProject.tags.join(" · ")}\nLink: ${directProject.href}`,
+      reply: `${directProject.title} — ${directProject.description}\n\n${directProject.contributed ? "Dave contributed to this organization project." : "Personal project."}\nStack: ${directProject.tags.join(" · ")}\nLink: ${directProject.href}`,
       suggestions: [
         "What's your Laravel and PHP stack?",
         "Show other builds",
@@ -296,20 +297,28 @@ function generateLocalSmartReply(
   }
 
   if (
-    /\b(project|projects|build|builds|portfolio|work|repo|github|laravel|php|system|cctn|luminous|jewelry|storefront|student council|appointments)\b/.test(
+    /\b(project|projects|build|builds|portfolio|work|repo|github|laravel|php|system|cctn|luminous|jewelry|storefront|student council|appointments|contribut\w*|organization|org)\b/.test(
       q,
     )
   ) {
-    const topProjects = PROJECTS.slice(0, 4)
-      .map((p) => `• ${p.title} (${p.tags.join(", ")})`)
+    const asksAboutContributions =
+      /\b(contribut\w*|organization|org)\b/.test(q);
+    const listedProjects = asksAboutContributions
+      ? PROJECTS.filter((project) => project.contributed)
+      : PROJECTS.slice(0, 4);
+    const topProjects = listedProjects
+      .map((p) => `• ${p.title}${p.contributed ? " — CONTRIBUTED" : ""} (${p.tags.join(", ")})`)
       .join("\n");
+    const contributionCount = PROJECTS.filter((project) => project.contributed).length;
     return {
       topic: "projects",
-      reply: `Dave has ${PROJECTS.length} featured Laravel and PHP web projects:\n\n${topProjects}\n\nAsk about any project or browse GitHub: ${SITE_CONFIG.githubUrl}`,
+      reply: asksAboutContributions
+        ? `Dave contributed to ${contributionCount} organization repositories:\n\n${topProjects}\n\nBrowse the repositories: https://github.com/Or-gha-nih-sas-yhun`
+        : `Dave has ${PROJECTS.length} featured Laravel and PHP web projects, including ${contributionCount} organization contributions:\n\n${topProjects}\n\nAsk about any project or browse GitHub: ${SITE_CONFIG.githubUrl}`,
       suggestions: [
-        "Tell me about the student council system",
-        "Tell me about the service platform",
-        "Tell me about the jewelry store",
+        "Tell me about MCC e-Clearance",
+        "Tell me about CAPJ POS",
+        "Tell me about QueensCup",
       ],
       suggestHandoff: false,
     };

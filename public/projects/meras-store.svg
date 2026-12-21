@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" rx="28" fill="#f9f4e9"/>
+  <rect x="0" y="0" width="800" height="78" rx="28" fill="#3c3024"/>
+  <path d="M0 52h800v26H0z" fill="#3c3024"/>
+  <text x="50" y="49" fill="#f2d69f" font-family="Georgia,serif" font-size="24" font-weight="700">MERA'S GENERAL MERCHANDISE</text>
+  <rect x="46" y="112" width="216" height="332" rx="18" fill="#fff" stroke="#e7d8bd" stroke-width="2"/>
+  <text x="76" y="153" fill="#3c3024" font-family="Arial,sans-serif" font-size="16" font-weight="700">STORE OVERVIEW</text>
+  <rect x="76" y="178" width="156" height="58" rx="12" fill="#f6eddd"/>
+  <text x="94" y="203" fill="#897356" font-family="Arial,sans-serif" font-size="11">TODAY'S SALES</text>
+  <rect x="94" y="216" width="95" height="8" rx="4" fill="#bb8e4a"/>
+  <rect x="76" y="251" width="156" height="58" rx="12" fill="#f6eddd"/>
+  <text x="94" y="276" fill="#897356" font-family="Arial,sans-serif" font-size="11">INVENTORY</text>
+  <rect x="94" y="289" width="119" height="8" rx="4" fill="#bb8e4a"/>
+  <rect x="76" y="326" width="156" height="58" rx="12" fill="#f6eddd"/>
+  <text x="94" y="351" fill="#897356" font-family="Arial,sans-serif" font-size="11">NEW ORDERS</text>
+  <rect x="94" y="364" width="82" height="8" rx="4" fill="#bb8e4a"/>
+  <rect x="292" y="112" width="462" height="150" rx="18" fill="#eadfc9"/>
+  <text x="328" y="154" fill="#3c3024" font-family="Georgia,serif" font-size="25">Retail, made simple.</text>
+  <text x="328" y="187" fill="#7e6a4d" font-family="Arial,sans-serif" font-size="14">Products · Stock · Checkout</text>
+  <rect x="328" y="207" width="144" height="30" rx="15" fill="#bb8e4a"/>
+  <text x="400" y="227" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">OPEN POINT OF SALE</text>
+  <rect x="292" y="282" width="218" height="162" rx="18" fill="#fff" stroke="#e7d8bd" stroke-width="2"/>
+  <text x="320" y="320" fill="#3c3024" font-family="Arial,sans-serif" font-size="15" font-weight="700">PRODUCT CATALOG</text>
+  <path d="M320 346h160M320 374h128M320 402h145" stroke="#e8dfd1" stroke-linecap="round" stroke-width="10"/>
+  <rect x="528" y="282" width="226" height="162" rx="18" fill="#fff" stroke="#e7d8bd" stroke-width="2"/>
+  <text x="558" y="320" fill="#3c3024" font-family="Arial,sans-serif" font-size="15" font-weight="700">SALES REPORT</text>
+  <path d="M565 414v-31h25v31m16 0v-52h25v52m16 0v-72h25v72" fill="#d7b575"/>
+</svg>

@@ -14,6 +14,7 @@ export interface ProjectItem {
   tags: string[];
   image: string;
   href: string;
+  contributed?: boolean;
 }
 
 export interface GalleryFrame {
@@ -66,12 +67,12 @@ export const ABOUT_CONTENT = {
   headlineAccent: "ready for real users.",
   paragraphs: [
     "Full-stack developer focused on Laravel and PHP. I build complete web applications—from responsive interfaces and REST APIs to authentication, database-backed workflows, and admin tools.",
-    "My projects include a student-governance platform, a service-management system, and an online jewelry storefront. I care about maintainable code, clear user experiences, and turning real requirements into dependable software.",
+    "My personal projects include a student-governance platform, a service-management system, and an online jewelry storefront. I also contribute to organization projects in student clearance, resident services, retail, and restaurant operations.",
   ],
   stats: [
-    { value: "2", label: "LARAVEL APPLICATIONS" },
-    { value: "1", label: "PHP E-COMMERCE SITE" },
-    { value: "3", label: "FEATURED PROJECTS" },
+    { value: "8", label: "LARAVEL PROJECTS" },
+    { value: "6", label: "ORG CONTRIBUTIONS" },
+    { value: "9", label: "FEATURED PROJECTS" },
   ],
   profile: [
     { key: "ROLE", value: "Full-Stack Developer" },
@@ -176,6 +177,66 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/luminous-store.svg",
     href: "https://github.com/Fuzz07/LUMINOUS",
   },
+  {
+    id: "capj-pos",
+    title: "CAPJ POS & Inventory",
+    description:
+      "A Laravel point-of-sale application with inventory, order processing, payments, reporting, and staff account workflows.",
+    tags: ["Laravel", "PHP", "POS & Inventory"],
+    image: "/projects/capj-pos.svg",
+    href: "https://github.com/Or-gha-nih-sas-yhun/Capj_pos",
+    contributed: true,
+  },
+  {
+    id: "resident-services",
+    title: "Resident Services Platform",
+    description:
+      "A Laravel community services system for resident records, certificate and service requests, bulletins, payments, and request tracking.",
+    tags: ["Laravel", "PHP", "Resident Services"],
+    image: "/projects/resident-services.svg",
+    href: "https://github.com/Or-gha-nih-sas-yhun/capstone_project",
+    contributed: true,
+  },
+  {
+    id: "mcc-e-clearance",
+    title: "MCC e-Clearance",
+    description:
+      "A Laravel student-clearance workflow serving student, instructor, office, treasurer, registrar, and administrator portals.",
+    tags: ["Laravel", "PHP", "Student Clearance"],
+    image: "/projects/mcc-clearance.svg",
+    href: "https://github.com/Or-gha-nih-sas-yhun/e-clearance",
+    contributed: true,
+  },
+  {
+    id: "meras-general-merchandise",
+    title: "Mera's General Merchandise Store",
+    description:
+      "A Laravel retail application with product management, point of sale, inventory, customer inquiries, and reporting.",
+    tags: ["Laravel", "PHP", "Retail & POS"],
+    image: "/projects/meras-store.svg",
+    href: "https://github.com/Or-gha-nih-sas-yhun/france_capstone",
+    contributed: true,
+  },
+  {
+    id: "micusina",
+    title: "MicuSina Restaurant Platform",
+    description:
+      "A Laravel restaurant system with menu and inventory management, cart and order workflows, reservations, sales reports, and rider support.",
+    tags: ["Laravel", "PHP", "Restaurant & Orders"],
+    image: "/projects/micusina-restaurant.svg",
+    href: "https://github.com/Or-gha-nih-sas-yhun/micusina",
+    contributed: true,
+  },
+  {
+    id: "queenscup",
+    title: "QueensCup POS & Reservations",
+    description:
+      "A Laravel operations platform combining point of sale, inventory, customer accounts, reservations, staff workflows, and reporting.",
+    tags: ["Laravel", "PHP", "POS & Reservations"],
+    image: "/projects/queenscup-ops.svg",
+    href: "https://github.com/Or-gha-nih-sas-yhun/queenscup",
+    contributed: true,
+  },
 ];
 
 export const GALLERY_FRAMES: GalleryFrame[] = [
@@ -199,21 +260,21 @@ export const GALLERY_FRAMES: GalleryFrame[] = [
   },
   {
     id: "frame-4",
-    title: "Backend Systems",
-    subtitle: "PHP · APIs · Database Workflows",
-    image: "/gallery/frame-4.svg",
+    title: "MCC e-Clearance",
+    subtitle: "Organization Contribution · Laravel",
+    image: "/projects/mcc-clearance.svg",
   },
   {
     id: "frame-5",
-    title: "Responsive Interfaces",
-    subtitle: "Blade · JavaScript · CSS",
-    image: "/gallery/frame-5.jpg",
+    title: "Resident Services",
+    subtitle: "Organization Contribution · PHP",
+    image: "/projects/resident-services.svg",
   },
   {
     id: "frame-6",
-    title: "Full-Stack Delivery",
-    subtitle: "From Requirements to Release",
-    image: "/gallery/frame-6.jpg",
+    title: "Retail & Restaurant Apps",
+    subtitle: "Organization Contributions · Laravel",
+    image: "/projects/meras-store.svg",
   },
 ];
 
