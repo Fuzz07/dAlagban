@@ -80,7 +80,7 @@ export default function SiteHeader() {
     <>
       <header className="site-header">
         <a
-          aria-label={`${SITE_CONFIG.fullName} — back to top`}
+          aria-label={`${SITE_CONFIG.fullName}: back to top`}
           className="brand-circle"
           href="#hero"
         >

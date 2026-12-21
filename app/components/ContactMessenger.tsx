@@ -47,7 +47,7 @@ function createWelcomeMessage(): ChatMessage {
   return {
     id: "welcome-1",
     role: "assistant",
-    content: `Hey! Welcome to ${SITE_CONFIG.fullName}'s direct messenger. Ask me about his Laravel and PHP projects, full-stack toolkit, or availability — or type a message to send straight to him.`,
+    content: `Hey! Welcome to ${SITE_CONFIG.fullName}'s direct messenger. Ask me about his Laravel and PHP projects, full-stack toolkit, or availability, or type a message to send straight to him.`,
     time: "Now",
   };
 }
@@ -165,7 +165,7 @@ export default function ContactMessenger({
         res.ok && data.reply
           ? data.reply
           : data.error ||
-            `I couldn't reach the chat service right now — you can still reach Dave at ${SITE_CONFIG.email}.`;
+            `I couldn't reach the chat service right now; you can still reach Dave at ${SITE_CONFIG.email}.`;
 
       setMessages((prev) => [
         ...prev,

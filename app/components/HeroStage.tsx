@@ -333,7 +333,7 @@ export default function HeroStage() {
 
         <div className="hero-portrait-layer">
           <div
-            aria-label="Interactive portrait — click to trigger light ripple"
+            aria-label="Interactive portrait: click to trigger light ripple"
             className="hero-portrait-frame"
             onClick={handlePortraitClick}
             onMouseLeave={handlePointerLeave}

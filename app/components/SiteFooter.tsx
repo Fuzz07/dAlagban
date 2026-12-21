@@ -30,7 +30,7 @@ export default function SiteFooter() {
             data-scroll-item="rise"
             data-scroll-stagger="1"
           >
-            Open to full-stack opportunities and web projects — from Laravel
+            Open to full-stack opportunities and web projects, from Laravel
             applications to custom PHP websites.
           </p>
           <div
@@ -124,7 +124,7 @@ export default function SiteFooter() {
 
         <div className="footer-copy-bar" data-scroll-item="rise">
           <span>
-            © {SITE_CONFIG.year} {SITE_CONFIG.fullName.toUpperCase()} — All
+            © {SITE_CONFIG.year} {SITE_CONFIG.fullName.toUpperCase()} | All
             rights reserved
           </span>
           <div className="footer-copy-right">
