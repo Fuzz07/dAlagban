@@ -67,7 +67,7 @@ export const ABOUT_CONTENT = {
   headlineLead: "I'm Dave, building useful web products that are reliable, intuitive, &",
   headlineAccent: "ready for real users.",
   paragraphs: [
-    "Full-stack developer focused on Laravel and PHP. I build complete web applications—from responsive interfaces and REST APIs to authentication, database-backed workflows, and admin tools.",
+    "Full-stack developer focused on Laravel and PHP. I build complete web applications, from responsive interfaces and REST APIs to authentication, database-backed workflows, and admin tools.",
     "My personal projects include a student-governance platform, a service-management system, and an online jewelry storefront. I also contribute to organization projects in student clearance, resident services, retail, and restaurant operations.",
   ],
   stats: [
@@ -314,7 +314,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "alumni-tracer",
-    title: "AlumniTracer — MCC Alumni Network",
+    title: "AlumniTracer: MCC Alumni Network",
     description:
       "An alumni community portal for reconnecting graduates and finding news, events, jobs, mentorship, and career opportunities.",
     tags: ["Alumni Network", "Events & Careers", "Community Platform"],

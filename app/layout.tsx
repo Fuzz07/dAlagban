@@ -7,8 +7,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.fullName} — Laravel & PHP Full-Stack Developer`,
-  description: `${SITE_CONFIG.fullName} — Full-stack developer focused on Laravel, PHP, and practical web applications. Explore Laravel and PHP projects, skills, and toolkit.`,
+  title: `${SITE_CONFIG.fullName} | Laravel & PHP Full-Stack Developer`,
+  description: `${SITE_CONFIG.fullName} | Full-stack developer focused on Laravel, PHP, and practical web applications. Explore Laravel and PHP projects, skills, and toolkit.`,
   openGraph: {
     title: `${SITE_CONFIG.fullName} | Laravel & PHP Developer`,
     description:

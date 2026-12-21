@@ -424,7 +424,7 @@ export default function WebGLGallery() {
       </div>
 
       <div
-        aria-label="Interactive gallery carousel — drag, click edges, or use arrow keys"
+        aria-label="Interactive gallery carousel: drag, click edges, or use arrow keys"
         className="flex-carousel"
         data-scroll-item="scale"
         onKeyDown={handleKeyDown}

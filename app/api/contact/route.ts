@@ -87,7 +87,7 @@ async function sendViaSmtp(params: {
     from: `"${params.name} (Portfolio)" <${smtpUser}>`,
     to: params.to,
     replyTo: `"${params.name}" <${params.email}>`,
-    subject: `[Portfolio] ${params.subject} — ${params.name}`,
+    subject: `[Portfolio] ${params.subject} | ${params.name}`,
     text: `From: ${params.name} <${params.email}>\nSubject: ${params.subject}\n\n${params.message}`,
     html: buildEmailHtml(params),
   });
@@ -120,7 +120,7 @@ async function sendViaResend(params: {
       from: fromAddress,
       to: [params.to],
       reply_to: params.email,
-      subject: `[Portfolio] ${params.subject} — ${params.name}`,
+      subject: `[Portfolio] ${params.subject} | ${params.name}`,
       text: `From: ${params.name} <${params.email}>\nSubject: ${params.subject}\n\n${params.message}`,
       html: buildEmailHtml(params),
     }),

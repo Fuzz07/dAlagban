@@ -39,7 +39,7 @@ function buildPortfolioKnowledgeBase(): string {
   ).join("\n");
   const projectSummary = PROJECTS.map(
     (p, i) =>
-      `${i + 1}. ${p.title} [id: ${p.id}] — ${p.contributed ? "Organization contribution" : "Personal project"} — Tags: ${p.tags.join(", ")}\n   Description: ${p.description}\n   URL: ${p.href}${p.liveHref ? `\n   Live site: ${p.liveHref}` : ""}`,
+      `${i + 1}. ${p.title} [id: ${p.id}] | ${p.contributed ? "Organization contribution" : "Personal project"} | Tags: ${p.tags.join(", ")}\n   Description: ${p.description}\n   URL: ${p.href}${p.liveHref ? `\n   Live site: ${p.liveHref}` : ""}`,
   ).join("\n");
   const gallerySummary = GALLERY_FRAMES.map(
     (g) => `- ${g.title} (${g.subtitle})`,
@@ -92,8 +92,8 @@ function buildSystemPrompt(guestName?: string): string {
     `5. When a guest wants to hire Dave, collaborate, discuss a custom web project, or send a direct message, be proactive: ask 1 concise scoping question (goal/timeline/stack) if helpful, and set "suggestHandoff": true so they can click "Send to Dave" to forward the transcript straight to ${SITE_CONFIG.email}.`,
     `6. Always respond with a valid JSON object matching this exact schema:`,
     `{`,
-    `  "reply": "string — your natural messenger response",`,
-    `  "topic": "string — short tag like projects, skills, laravel, php, hiring, contact, technical, or general",`,
+    `  "reply": "string: your natural messenger response",`,
+    `  "topic": "string: short tag like projects, skills, laravel, php, hiring, contact, technical, or general",`,
     `  "suggestions": ["2 to 3 short contextual follow-up prompts the guest might click next (max 42 chars each)"],`,
     `  "suggestHandoff": boolean`,
     `}`,
@@ -244,7 +244,7 @@ function generateLocalSmartReply(
   if (directProject) {
     return {
       topic: `project:${directProject.id}`,
-      reply: `${directProject.title} — ${directProject.description}\n\n${directProject.contributed ? "Dave contributed to this organization project." : "Personal project."}\nStack: ${directProject.tags.join(" · ")}\n${directProject.href.includes("github.com") ? `Repository: ${directProject.href}` : `Live site: ${directProject.href}`}${directProject.liveHref ? `\nLive site: ${directProject.liveHref}` : ""}`,
+      reply: `${directProject.title}: ${directProject.description}\n\n${directProject.contributed ? "Dave contributed to this organization project." : "Personal project."}\nStack: ${directProject.tags.join(" · ")}\n${directProject.href.includes("github.com") ? `Repository: ${directProject.href}` : `Live site: ${directProject.href}`}${directProject.liveHref ? `\nLive site: ${directProject.liveHref}` : ""}`,
       suggestions: [
         "What's your Laravel and PHP stack?",
         "Show other builds",
@@ -286,7 +286,7 @@ function generateLocalSmartReply(
   ) {
     return {
       topic: "greeting",
-      reply: `${greetingPrefix}I'm Dave's portfolio messenger. Ask me about his Laravel and PHP projects, full-stack experience, or availability — or leave a note here to send straight to him.`,
+      reply: `${greetingPrefix}I'm Dave's portfolio messenger. Ask me about his Laravel and PHP projects, full-stack experience, or availability, or leave a note here to send straight to him.`,
       suggestions: [
         "What projects have you built?",
         "What's your Laravel and PHP stack?",
@@ -307,7 +307,7 @@ function generateLocalSmartReply(
       ? PROJECTS.filter((project) => project.contributed)
       : PROJECTS.slice(0, 4);
     const topProjects = listedProjects
-      .map((p) => `• ${p.title}${p.contributed ? " — CONTRIBUTED" : ""} (${p.tags.join(", ")})`)
+      .map((p) => `• ${p.title}${p.contributed ? " | CONTRIBUTED" : ""} (${p.tags.join(", ")})`)
       .join("\n");
     const contributionCount = PROJECTS.filter((project) => project.contributed).length;
     return {
@@ -330,7 +330,7 @@ function generateLocalSmartReply(
     )
   ) {
     const topSkills = SKILLS.map(
-      (s) => `• ${s.name} — ${s.subtitle} (${s.percent}%)`,
+      (s) => `• ${s.name}: ${s.subtitle} (${s.percent}%)`,
     ).join("\n");
     return {
       topic: "skills",
@@ -350,7 +350,7 @@ function generateLocalSmartReply(
   ) {
     return {
       topic: "availability",
-      reply: `Dave is currently ${SITE_CONFIG.availability.toLowerCase()} (${SITE_CONFIG.location}). He is open to full-stack development roles and Laravel/PHP web projects — and typically replies ${SITE_CONFIG.responseTime.toLowerCase()}.`,
+      reply: `Dave is currently ${SITE_CONFIG.availability.toLowerCase()} (${SITE_CONFIG.location}). He is open to full-stack development roles and Laravel/PHP web projects, and typically replies ${SITE_CONFIG.responseTime.toLowerCase()}.`,
       suggestions: [
         "View CV & socials",
         "What projects have you built?",
@@ -394,7 +394,7 @@ function generateLocalSmartReply(
   ) {
     return {
       topic: "inquiry",
-      reply: `That sounds like a great fit for Dave! Share your goal, timeline, or preferred stack here — and whenever you're ready, click "Send to Dave" above so your full chat lands in ${SITE_CONFIG.email}.`,
+      reply: `That sounds like a great fit for Dave! Share your goal, timeline, or preferred stack here, and whenever you're ready, click "Send to Dave" above so your full chat lands in ${SITE_CONFIG.email}.`,
       suggestions: [
         "What's your Laravel and PHP stack?",
         "Are you open to opportunities?",
@@ -405,7 +405,7 @@ function generateLocalSmartReply(
 
   return {
     topic: "general",
-    reply: `Thanks for reaching out${guestName ? `, ${guestName}` : ""}! Ask me about Dave's Laravel/PHP projects, full-stack toolkit, or availability — or click "Send to Dave" above to forward your message directly to ${SITE_CONFIG.email}.`,
+    reply: `Thanks for reaching out${guestName ? `, ${guestName}` : ""}! Ask me about Dave's Laravel/PHP projects, full-stack toolkit, or availability, or click "Send to Dave" above to forward your message directly to ${SITE_CONFIG.email}.`,
     suggestions: [
       "What projects have you built?",
       "What's your Laravel and PHP stack?",

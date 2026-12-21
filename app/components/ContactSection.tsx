@@ -176,7 +176,7 @@ export default function ContactSection() {
             style={{ color: "rgba(255,255,255,0.56)" }}
           >
             Have a website, Laravel application, or e-commerce idea in mind?
-            Send a message — I read every one myself.
+            Send a message. I read every one myself.
           </p>
         </header>
 
