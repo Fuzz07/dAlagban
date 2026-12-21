@@ -405,8 +405,8 @@ export default function WebGLGallery() {
             data-scroll-item="rise"
             data-scroll-stagger="1"
           >
-            A closer look at the interfaces, notebooks, and experiments behind
-            the builds.
+            A tour of the Laravel/PHP systems, full-stack workflows, and tools
+            behind my projects.
           </p>
         </header>
       </div>
