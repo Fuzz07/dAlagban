@@ -1748,6 +1748,15 @@ textarea:focus-visible {
   display: block;
 }
 
+.flex-carousel__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.5rem;
+}
+
 .flex-carousel__nav-btn {
   position: absolute;
   top: 50%;

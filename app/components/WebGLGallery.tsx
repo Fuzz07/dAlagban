@@ -125,6 +125,7 @@ function buildGridGeometry(cols: number, rows: number) {
 export default function WebGLGallery() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [webglReady, setWebglReady] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -159,6 +160,7 @@ export default function WebGLGallery() {
   );
 
   useEffect(() => {
+    setWebglReady(false);
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -171,16 +173,23 @@ export default function WebGLGallery() {
 
     const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
     const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) return;
+    if (!vs || !fs) {
+      console.error("WebGL gallery shaders failed to compile.");
+      return;
+    }
 
     const program = gl.createProgram();
     if (!program) return;
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.error("WebGL gallery program failed to link.");
+      return;
+    }
 
     gl.useProgram(program);
+    setWebglReady(true);
 
     const mesh = buildGridGeometry(28, 16);
     const posBuf = gl.createBuffer();
@@ -261,6 +270,8 @@ export default function WebGLGallery() {
 
     resize();
     window.addEventListener("resize", resize);
+    const handleContextLost = () => setWebglReady(false);
+    canvas.addEventListener("webglcontextlost", handleContextLost);
 
     let rafId = 0;
 
@@ -327,6 +338,7 @@ export default function WebGLGallery() {
       disposed = true;
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
     };
   }, [total]);
 
@@ -426,6 +438,13 @@ export default function WebGLGallery() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
         >
+          {!webglReady && (
+            <img
+              alt=""
+              className="flex-carousel__fallback"
+              src={currentFrame.image}
+            />
+          )}
           <canvas className="flex-carousel__canvas" ref={canvasRef} />
 
           <button
