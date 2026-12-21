@@ -81,9 +81,9 @@ export default function GlowCursor() {
         const start = trail[0];
         const end = trail[trail.length - 1];
         const gradient = ctx.createLinearGradient(start.x, start.y, end.x, end.y);
-        gradient.addColorStop(0, "rgba(111, 65, 181, 0.64)");
-        gradient.addColorStop(0.38, "rgba(111, 65, 181, 0.43)");
-        gradient.addColorStop(0.78, "rgba(39, 160, 235, 0.7)");
+        gradient.addColorStop(0, "rgba(117, 25, 255, 0.64)");
+        gradient.addColorStop(0.38, "rgba(71, 0, 179, 0.88)");
+        gradient.addColorStop(0.78, "rgb(0, 157, 255)");
         gradient.addColorStop(1, "rgba(255, 255, 255, 0.88)");
 
         const drawTrail = (lineWidth: number, color: CanvasGradient | string) => {
