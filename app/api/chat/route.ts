@@ -325,7 +325,7 @@ function generateLocalSmartReply(
   }
 
   if (
-    /\b(skill|skills|stack|tool|tools|tech|technology|framework|laravel|php|blade|javascript|mysql|supabase|firebase|api|html|css|database)\b/.test(
+    /\b(skill|skills|stack|tool|tools|tech|technology|framework|laravel|php|blade|javascript|java|cordova|mobile|android|ios|mysql|supabase|firebase|api|html|css|database)\b/.test(
       q,
     )
   ) {
@@ -334,7 +334,7 @@ function generateLocalSmartReply(
     ).join("\n");
     return {
       topic: "skills",
-      reply: `Here is Dave's full-stack web development toolkit:\n\n${topSkills}\n\nHis work spans Laravel and PHP backends, responsive interfaces, APIs, and cloud-backed application features.`,
+      reply: `Here is Dave's full-stack and mobile development toolkit:\n\n${topSkills}\n\nHis work spans Laravel/PHP and Java development, responsive web and mobile apps, APIs, and cloud-backed application features.`,
       suggestions: [
         "What projects use Laravel?",
         "Are you open to opportunities?",

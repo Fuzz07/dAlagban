@@ -125,6 +125,30 @@ export const SKILLS: SkillItem[] = [
     icon: "/tools/javascript.svg",
   },
   {
+    id: "java",
+    name: "Java",
+    subtitle: "Application development",
+    percent: 82,
+    color: "#E76F00",
+    icon: "/tools/java.svg",
+  },
+  {
+    id: "apache-cordova",
+    name: "Apache Cordova",
+    subtitle: "Cross-platform mobile apps",
+    percent: 84,
+    color: "#5A5A9A",
+    icon: "/tools/apache-cordova.svg",
+  },
+  {
+    id: "mobile-app-development",
+    name: "Mobile App Development",
+    subtitle: "Android & hybrid apps",
+    percent: 86,
+    color: "#1687C9",
+    icon: "/tools/mobile-development.svg",
+  },
+  {
     id: "blade",
     name: "Blade",
     subtitle: "Laravel templating",
@@ -309,7 +333,7 @@ export const GALLERY_FRAMES: GalleryFrame[] = [
   {
     id: "frame-6",
     title: "Full-Stack Toolkit",
-    subtitle: "Supabase · Firebase · JavaScript · REST APIs",
+    subtitle: "Java · Cordova · Mobile Apps · Supabase · Firebase",
     image: "/projects/queenscup-ops.svg",
   },
 ];

@@ -28,7 +28,7 @@ export default function SkillsSection() {
             data-scroll-item="rise"
             data-scroll-stagger="1"
           >
-            The tools I use to build complete web products, from responsive
+            The tools I use to build web and mobile products, from responsive
             interfaces and APIs to database-backed features.
           </p>
         </header>
