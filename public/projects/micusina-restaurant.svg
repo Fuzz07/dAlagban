@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" rx="28" fill="#fff5ec"/>
+  <rect x="0" y="0" width="800" height="76" rx="28" fill="#793c27"/>
+  <path d="M0 50h800v26H0z" fill="#793c27"/>
+  <text x="48" y="47" fill="#fff" font-family="Georgia,serif" font-size="25" font-weight="700">MICUSINA</text>
+  <text x="664" y="45" fill="#f8d7b8" font-family="Arial,sans-serif" font-size="13">MENU · ORDERS</text>
+  <rect x="46" y="112" width="230" height="330" rx="18" fill="#fff" stroke="#f0d7c6" stroke-width="2"/>
+  <text x="76" y="153" fill="#793c27" font-family="Arial,sans-serif" font-size="16" font-weight="700">MENU &amp; INVENTORY</text>
+  <rect x="76" y="177" width="170" height="58" rx="12" fill="#fdf0e4"/>
+  <circle cx="105" cy="206" r="13" fill="#e59b56"/>
+  <path d="M133 199h94m-94 15h70" stroke="#d9c4b4" stroke-linecap="round" stroke-width="8"/>
+  <rect x="76" y="248" width="170" height="58" rx="12" fill="#fdf0e4"/>
+  <circle cx="105" cy="277" r="13" fill="#7d9a64"/>
+  <path d="M133 270h94m-94 15h70" stroke="#d9c4b4" stroke-linecap="round" stroke-width="8"/>
+  <rect x="76" y="319" width="170" height="58" rx="12" fill="#fdf0e4"/>
+  <circle cx="105" cy="348" r="13" fill="#bc714a"/>
+  <path d="M133 341h94m-94 15h70" stroke="#d9c4b4" stroke-linecap="round" stroke-width="8"/>
+  <rect x="306" y="112" width="448" height="146" rx="18" fill="#f2dfce"/>
+  <text x="340" y="154" fill="#793c27" font-family="Georgia,serif" font-size="24">Kitchen &amp; order dashboard</text>
+  <rect x="340" y="179" width="376" height="14" rx="7" fill="#e0c3ad"/>
+  <rect x="340" y="211" width="290" height="12" rx="6" fill="#e0c3ad"/>
+  <rect x="306" y="278" width="210" height="164" rx="18" fill="#fff" stroke="#f0d7c6" stroke-width="2"/>
+  <text x="334" y="318" fill="#793c27" font-family="Arial,sans-serif" font-size="15" font-weight="700">RESERVATIONS</text>
+  <rect x="334" y="341" width="150" height="12" rx="6" fill="#f0d7c6"/>
+  <rect x="334" y="367" width="120" height="12" rx="6" fill="#f0d7c6"/>
+  <rect x="334" y="393" width="142" height="12" rx="6" fill="#f0d7c6"/>
+  <rect x="534" y="278" width="220" height="164" rx="18" fill="#fff" stroke="#f0d7c6" stroke-width="2"/>
+  <text x="562" y="318" fill="#793c27" font-family="Arial,sans-serif" font-size="15" font-weight="700">ACTIVE ORDERS</text>
+  <circle cx="579" cy="357" r="8" fill="#e59b56"/><path d="M598 357h123" stroke="#f0d7c6" stroke-linecap="round" stroke-width="10"/>
+  <circle cx="579" cy="389" r="8" fill="#7d9a64"/><path d="M598 389h99" stroke="#f0d7c6" stroke-linecap="round" stroke-width="10"/>
+</svg>
