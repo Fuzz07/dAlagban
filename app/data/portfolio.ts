@@ -15,6 +15,7 @@ export interface ProjectItem {
   image: string;
   href: string;
   contributed?: boolean;
+  liveHref?: string;
 }
 
 export interface GalleryFrame {
@@ -72,7 +73,7 @@ export const ABOUT_CONTENT = {
   stats: [
     { value: "8", label: "LARAVEL PROJECTS" },
     { value: "6", label: "ORG CONTRIBUTIONS" },
-    { value: "9", label: "FEATURED PROJECTS" },
+    { value: "11", label: "FEATURED PROJECTS" },
   ],
   profile: [
     { key: "ROLE", value: "Full-Stack Developer" },
@@ -232,6 +233,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/meras-store.svg",
     href: "https://github.com/Or-gha-nih-sas-yhun/france_capstone",
     contributed: true,
+    liveHref: "https://meras-genmerchandise.com",
   },
   {
     id: "micusina",
@@ -252,6 +254,24 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/queenscup-ops.svg",
     href: "https://github.com/Or-gha-nih-sas-yhun/queenscup",
     contributed: true,
+  },
+  {
+    id: "floramies-gadgets",
+    title: "Floramie's Gadgets",
+    description:
+      "An online electronics storefront for authentic smartphones, computers, audio gear, and accessories, with local pickup and island delivery.",
+    tags: ["E-commerce", "Electronics", "Retail Platform"],
+    image: "/projects/floramies-gadgets.svg",
+    href: "https://floramiesgadgets.com",
+  },
+  {
+    id: "alumni-tracer",
+    title: "AlumniTracer — MCC Alumni Network",
+    description:
+      "An alumni community portal for reconnecting graduates and finding news, events, jobs, mentorship, and career opportunities.",
+    tags: ["Alumni Network", "Events & Careers", "Community Platform"],
+    image: "/projects/alumni-tracer.svg",
+    href: "https://alumnitracer.com",
   },
 ];
 

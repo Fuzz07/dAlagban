@@ -1669,6 +1669,24 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
+.project-live-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.75rem 0.75rem 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  color: var(--title);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+
+.project-live-link:hover {
+  color: var(--accent-purple);
+}
+
 .project-arrow {
   font-family: var(--font-sans), sans-serif;
   font-size: 1rem;

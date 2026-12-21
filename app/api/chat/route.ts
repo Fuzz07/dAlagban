@@ -39,7 +39,7 @@ function buildPortfolioKnowledgeBase(): string {
   ).join("\n");
   const projectSummary = PROJECTS.map(
     (p, i) =>
-      `${i + 1}. ${p.title} [id: ${p.id}] — ${p.contributed ? "Organization contribution" : "Personal project"} — Tags: ${p.tags.join(", ")}\n   Description: ${p.description}\n   URL: ${p.href}`,
+      `${i + 1}. ${p.title} [id: ${p.id}] — ${p.contributed ? "Organization contribution" : "Personal project"} — Tags: ${p.tags.join(", ")}\n   Description: ${p.description}\n   URL: ${p.href}${p.liveHref ? `\n   Live site: ${p.liveHref}` : ""}`,
   ).join("\n");
   const gallerySummary = GALLERY_FRAMES.map(
     (g) => `- ${g.title} (${g.subtitle})`,
@@ -244,7 +244,7 @@ function generateLocalSmartReply(
   if (directProject) {
     return {
       topic: `project:${directProject.id}`,
-      reply: `${directProject.title} — ${directProject.description}\n\n${directProject.contributed ? "Dave contributed to this organization project." : "Personal project."}\nStack: ${directProject.tags.join(" · ")}\nLink: ${directProject.href}`,
+      reply: `${directProject.title} — ${directProject.description}\n\n${directProject.contributed ? "Dave contributed to this organization project." : "Personal project."}\nStack: ${directProject.tags.join(" · ")}\n${directProject.href.includes("github.com") ? `Repository: ${directProject.href}` : `Live site: ${directProject.href}`}${directProject.liveHref ? `\nLive site: ${directProject.liveHref}` : ""}`,
       suggestions: [
         "What's your Laravel and PHP stack?",
         "Show other builds",

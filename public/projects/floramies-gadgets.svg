@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" rx="28" fill="#eef5fb"/>
+  <rect x="0" y="0" width="800" height="76" rx="28" fill="#102b4c"/>
+  <path d="M0 50h800v26H0z" fill="#102b4c"/>
+  <text x="48" y="47" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="700">FLORAMIE'S GADGETS</text>
+  <text x="603" y="45" fill="#b9d8fa" font-family="Arial,sans-serif" font-size="13">TECH HUB · BANTAYAN</text>
+  <text x="48" y="137" fill="#102b4c" font-family="Arial,sans-serif" font-size="27" font-weight="700">Shop the latest tech</text>
+  <text x="48" y="168" fill="#59728e" font-family="Arial,sans-serif" font-size="15">Devices, audio, computers and smart accessories</text>
+  <rect x="48" y="195" width="704" height="236" rx="20" fill="#dbe9f7"/>
+  <rect x="93" y="229" width="124" height="168" rx="19" fill="#15293f"/>
+  <rect x="102" y="242" width="106" height="141" rx="12" fill="#5aa4ea"/>
+  <circle cx="155" cy="391" r="4" fill="#dcecff"/>
+  <path d="M125 276h60v70h-60z" fill="#b7ddff" opacity=".8"/>
+  <rect x="276" y="265" width="236" height="122" rx="12" fill="#203d5d"/>
+  <rect x="287" y="276" width="214" height="100" rx="7" fill="#8bc5f3"/>
+  <path d="m250 397 40-12h207l42 12-10 10H259z" fill="#102b4c"/>
+  <path d="M588 271a47 47 0 0 1 94 0v55a47 47 0 0 1-94 0z" fill="none" stroke="#28649d" stroke-width="16"/>
+  <path d="M586 298h-15a22 22 0 0 0-22 22v8a20 20 0 0 0 20 20h17m98-50h15a22 22 0 0 1 22 22v8a20 20 0 0 1-20 20h-17" fill="none" stroke="#28649d" stroke-linecap="round" stroke-width="12"/>
+  <rect x="48" y="449" width="704" height="8" rx="4" fill="#b5cbe2"/>
+</svg>

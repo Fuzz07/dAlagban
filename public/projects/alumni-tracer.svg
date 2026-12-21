@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" rx="28" fill="#eef6f7"/>
+  <rect x="0" y="0" width="800" height="76" rx="28" fill="#17465a"/>
+  <path d="M0 50h800v26H0z" fill="#17465a"/>
+  <text x="48" y="47" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">ALUMNITRACER</text>
+  <text x="572" y="45" fill="#bce6e3" font-family="Arial,sans-serif" font-size="13">MCC ALUMNI NETWORK</text>
+  <text x="48" y="137" fill="#17465a" font-family="Georgia,serif" font-size="29">Reconnect. Rediscover.</text>
+  <text x="48" y="169" fill="#607e89" font-family="Arial,sans-serif" font-size="15">A shared space for alumni, events and new opportunities</text>
+  <path d="M191 268 399 218l211 52M191 268l114 114 94-164 105 164 106-112" fill="none" stroke="#9bc9c7" stroke-width="3"/>
+  <circle cx="191" cy="268" r="43" fill="#d6efeb" stroke="#3b9e91" stroke-width="4"/>
+  <circle cx="191" cy="253" r="13" fill="#3b9e91"/>
+  <path d="M168 286c4-19 42-19 46 0" fill="#3b9e91"/>
+  <circle cx="399" cy="218" r="47" fill="#d6efeb" stroke="#3b9e91" stroke-width="4"/>
+  <path d="m373 214 26-13 26 13-26 13z" fill="#17465a"/>
+  <path d="M381 220v13c10 9 26 9 36 0v-13" fill="#388f84"/>
+  <circle cx="610" cy="270" r="43" fill="#d6efeb" stroke="#3b9e91" stroke-width="4"/>
+  <circle cx="610" cy="255" r="13" fill="#3b9e91"/>
+  <path d="M587 288c4-19 42-19 46 0" fill="#3b9e91"/>
+  <rect x="111" y="401" width="578" height="47" rx="15" fill="#fff" stroke="#d3e7e5" stroke-width="2"/>
+  <text x="400" y="430" fill="#286c68" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">NEWS · EVENTS · CAREERS · COMMUNITY</text>
+</svg>
