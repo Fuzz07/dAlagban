@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" rx="28" fill="#f7f3ed"/>
+  <rect x="0" y="0" width="800" height="76" rx="28" fill="#25221f"/>
+  <path d="M0 50h800v26H0z" fill="#25221f"/>
+  <text x="52" y="48" fill="#f3d9a8" font-family="Georgia,serif" font-size="27" letter-spacing="3">LUMINOUS</text>
+  <text x="676" y="46" fill="#f7f3ed" font-family="Arial,sans-serif" font-size="15">CART  0</text>
+  <text x="52" y="126" fill="#6f6251" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">HANDPICKED FOR YOU</text>
+  <text x="52" y="170" fill="#25221f" font-family="Georgia,serif" font-size="34">Everyday pieces,</text>
+  <text x="52" y="208" fill="#25221f" font-family="Georgia,serif" font-size="34">made to shine.</text>
+  <rect x="52" y="236" width="142" height="42" rx="21" fill="#25221f"/>
+  <text x="123" y="263" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">SHOP COLLECTION</text>
+  <rect x="270" y="105" width="230" height="340" rx="18" fill="#ede3d4"/>
+  <circle cx="385" cy="270" r="71" fill="none" stroke="#c69d60" stroke-width="11"/>
+  <circle cx="385" cy="270" r="15" fill="#f9f4e9" stroke="#c69d60" stroke-width="4"/>
+  <path d="m385 314-17 68h34z" fill="#c69d60"/>
+  <rect x="520" y="105" width="230" height="340" rx="18" fill="#e6ddd1"/>
+  <path d="m635 196 80 74-80 126-80-126z" fill="#c69d60"/>
+  <path d="m635 196 0 200-80-126z" fill="#e8c98e"/>
+  <path d="m635 196 80 74-80 0z" fill="#f3dfb8"/>
+  <circle cx="385" cy="426" r="5" fill="#c69d60"/>
+  <circle cx="635" cy="426" r="5" fill="#c69d60"/>
+</svg>
