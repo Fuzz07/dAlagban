@@ -77,7 +77,7 @@ export const ABOUT_CONTENT = {
   profile: [
     { key: "ROLE", value: "Full-Stack Developer" },
     { key: "FOCUS", value: "Laravel & PHP Applications" },
-    { key: "CORE STACK", value: "Laravel · PHP · JavaScript" },
+    { key: "CORE STACK", value: "Laravel · PHP · Supabase · Firebase" },
     { key: "STATUS", value: "Open to opportunities" },
   ],
 } as const;
@@ -98,6 +98,22 @@ export const SKILLS: SkillItem[] = [
     percent: 95,
     color: "#777BB4",
     icon: "/tools/php.svg",
+  },
+  {
+    id: "supabase",
+    name: "Supabase",
+    subtitle: "Backend & database services",
+    percent: 93,
+    color: "#3ECF8E",
+    icon: "/tools/supabase.svg",
+  },
+  {
+    id: "firebase",
+    name: "Firebase",
+    subtitle: "Authentication & cloud services",
+    percent: 92,
+    color: "#FFCA28",
+    icon: "/tools/firebase.svg",
   },
   {
     id: "javascript",
@@ -273,7 +289,7 @@ export const GALLERY_FRAMES: GalleryFrame[] = [
   {
     id: "frame-6",
     title: "Full-Stack Toolkit",
-    subtitle: "JavaScript · HTML/CSS · REST APIs · SQL · GitHub",
+    subtitle: "Supabase · Firebase · JavaScript · REST APIs",
     image: "/projects/queenscup-ops.svg",
   },
 ];
