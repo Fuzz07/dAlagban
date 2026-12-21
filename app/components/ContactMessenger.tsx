@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Fragment,
   useEffect,
   useRef,
   useState,
@@ -40,6 +41,23 @@ function formatTime(date = new Date()): string {
   return date.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
+  });
+}
+
+function renderMessageContent(content: string) {
+  return content.split(/(https?:\/\/[^\s]+)/gi).map((part, index) => {
+    if (!/^https?:\/\//i.test(part)) return part;
+
+    const url = part.replace(/[.,!?;:]+$/, "");
+    const punctuation = part.slice(url.length);
+    return (
+      <Fragment key={`${index}-${url}`}>
+        <a href={url} rel="noreferrer noopener" target="_blank">
+          {url}
+        </a>
+        {punctuation}
+      </Fragment>
+    );
   });
 }
 
@@ -338,7 +356,9 @@ export default function ContactMessenger({
                 </span>
               )}
               <div className={`ct-bubble${isUser ? " is-user" : " is-bot"}`}>
-                <p className="ct-bubble-text">{msg.content}</p>
+                <p className="ct-bubble-text">
+                  {renderMessageContent(msg.content)}
+                </p>
                 <div className="ct-bubble-meta">
                   <span>{msg.time}</span>
                   {isUser && <span>· Delivered</span>}

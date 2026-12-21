@@ -2445,6 +2445,13 @@ textarea:focus-visible {
   word-break: break-word;
 }
 
+.ct-bubble-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
 .ct-bubble-meta {
   margin-top: 0.32rem;
   display: flex;
