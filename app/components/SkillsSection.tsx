@@ -28,8 +28,8 @@ export default function SkillsSection() {
             data-scroll-item="rise"
             data-scroll-stagger="1"
           >
-            The tools I use to build web and mobile products, from responsive
-            interfaces and APIs to database-backed features.
+            The tools I use to build web, mobile, and embedded projects, from
+            responsive interfaces and APIs to microcontroller prototypes.
           </p>
         </header>
 

@@ -125,6 +125,22 @@ export const SKILLS: SkillItem[] = [
     icon: "/tools/javascript.svg",
   },
   {
+    id: "c-language",
+    name: "C",
+    subtitle: "Systems programming",
+    percent: 82,
+    color: "#A8B9CC",
+    icon: "/tools/c.svg",
+  },
+  {
+    id: "cpp",
+    name: "C++",
+    subtitle: "Systems & application programming",
+    percent: 82,
+    color: "#00599C",
+    icon: "/tools/cpp.svg",
+  },
+  {
     id: "java",
     name: "Java",
     subtitle: "Application development",
@@ -139,6 +155,14 @@ export const SKILLS: SkillItem[] = [
     percent: 84,
     color: "#5A5A9A",
     icon: "/tools/apache-cordova.svg",
+  },
+  {
+    id: "esp32",
+    name: "ESP32 & Embedded Hardware",
+    subtitle: "Microcontrollers & IoT prototyping",
+    percent: 82,
+    color: "#E7352C",
+    icon: "/tools/esp32.svg",
   },
   {
     id: "mobile-app-development",

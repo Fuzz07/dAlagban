@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="14" y="13" width="36" height="38" rx="5" fill="#E7352C"/>
+  <rect x="20" y="19" width="24" height="26" rx="2" fill="#fff"/>
+  <text x="32" y="30" fill="#C62828" font-family="Arial,sans-serif" font-size="7" font-weight="700" text-anchor="middle">ESP</text>
+  <text x="32" y="39" fill="#C62828" font-family="Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle">32</text>
+  <path d="M8 21h6m-6 8h6m-6 8h6m-6 8h6m36-24h6m-6 8h6m-6 8h6m-6 8h6M22 7v6m8-6v6m8-6v6m-8 38v6m8-6v6m-16-6v6" stroke="#E7352C" stroke-linecap="round" stroke-width="3"/>
+</svg>
