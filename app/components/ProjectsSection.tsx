@@ -47,6 +47,7 @@ export default function ProjectsSection() {
           {PROJECTS.map((project, idx) => (
             <article
               className="project-card"
+              data-depth=""
               data-scroll-item={idx % 2 === 0 ? "card-left" : "card-right"}
               data-scroll-stagger={idx % 2}
               key={project.id}

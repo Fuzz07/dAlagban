@@ -932,7 +932,9 @@ textarea:focus-visible {
   aspect-ratio: 1024 / 1178;
   pointer-events: auto;
   cursor: pointer;
-  transform: scale(var(--cs));
+  transform: perspective(1400px) rotateX(var(--portrait-rx, 0deg))
+    rotateY(var(--portrait-ry, 0deg)) scale(var(--cs));
+  transform-style: preserve-3d;
   transform-origin: center 68%;
   opacity: calc(1 - max(0, (var(--bgo) - 0.85) * 6.5));
   will-change: transform, opacity;
@@ -1259,12 +1261,21 @@ textarea:focus-visible {
 }
 
 .profile-card {
+  transform: perspective(1000px) rotateX(var(--depth-rx, 0deg))
+    rotateY(var(--depth-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   border-radius: 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 1.5rem 1.75rem;
+}
+
+.profile-card-head,
+.profile-row {
+  transform: translateZ(14px);
 }
 
 .profile-card-head {
@@ -1402,6 +1413,9 @@ textarea:focus-visible {
 
 .skill-card {
   position: relative;
+  transform: perspective(1000px) rotateX(var(--depth-rx, 0deg))
+    rotateY(var(--depth-ry, 0deg));
+  transform-style: preserve-3d;
   border-radius: 1.75rem;
   border: 1px solid var(--card-border);
   background: var(--card);
@@ -1422,12 +1436,14 @@ textarea:focus-visible {
 }
 
 .skill-card:hover {
-  transform: translateY(-8px);
+  transform: perspective(1000px) rotateX(var(--depth-rx, 0deg))
+    rotateY(var(--depth-ry, 0deg)) translateY(-8px);
   box-shadow: var(--card-shadow-hover);
 }
 
 .skill-ring-wrap {
   position: relative;
+  transform: translateZ(24px);
   width: 104px;
   height: 104px;
   display: grid;
@@ -1462,6 +1478,7 @@ textarea:focus-visible {
 
 .skill-name {
   margin: 1.2rem 0 0;
+  transform: translateZ(16px);
   font-family: var(--font-display), sans-serif;
   font-size: 1.08rem;
   font-weight: 700;
@@ -1477,6 +1494,7 @@ textarea:focus-visible {
 
 .skill-badge {
   margin-top: 0.95rem;
+  transform: translateZ(26px);
   padding: 0.25rem 0.72rem;
   border-radius: 9999px;
   font-family: var(--font-mono), monospace;
@@ -1560,6 +1578,9 @@ textarea:focus-visible {
 }
 
 .project-card {
+  transform: perspective(1100px) rotateX(var(--depth-rx, 0deg))
+    rotateY(var(--depth-ry, 0deg));
+  transform-style: preserve-3d;
   border-radius: 1.75rem;
   border: 1px solid var(--card-border);
   background: var(--card);
@@ -1570,7 +1591,8 @@ textarea:focus-visible {
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
+  transform: perspective(1100px) rotateX(var(--depth-rx, 0deg))
+    rotateY(var(--depth-ry, 0deg)) translateY(-6px);
   box-shadow: var(--card-shadow-hover);
 }
 
@@ -1607,6 +1629,7 @@ textarea:focus-visible {
 }
 
 .project-body {
+  transform: translateZ(22px);
   padding: 1.25rem 0.75rem 0.75rem;
   display: flex;
   flex-direction: column;
@@ -1878,6 +1901,10 @@ textarea:focus-visible {
 }
 
 .ct-console {
+  transform: perspective(1100px) rotateX(var(--depth-rx, 0deg))
+    rotateY(var(--depth-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   border-radius: 1.25rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(12, 12, 17, 0.92);
@@ -2094,6 +2121,10 @@ textarea:focus-visible {
 /* Glass Contact Form Card (.ct-card) */
 .ct-card {
   position: relative;
+  transform: perspective(1100px) rotateX(var(--depth-rx, 0deg))
+    rotateY(var(--depth-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   border-radius: 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(14, 14, 20, 0.82);
@@ -2962,11 +2993,14 @@ textarea:focus-visible {
   [data-scroll-item],
   [data-scroll-section] .sec-dots,
   [data-scroll-section] [data-scroll-glow],
-  .project-thumb img {
+  .project-thumb img,
+  [data-depth],
+  .hero-portrait-frame {
     translate: none !important;
     scale: none !important;
     filter: none !important;
     opacity: 1 !important;
+    transform: none !important;
   }
 }
 

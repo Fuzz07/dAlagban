@@ -44,6 +44,7 @@ export default function SkillsSection() {
             return (
               <article
                 className="skill-card"
+                data-depth=""
                 data-scroll-item="card"
                 data-scroll-stagger={idx % 4}
                 key={skill.id}
