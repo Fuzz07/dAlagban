@@ -20,6 +20,7 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [pill, setPill] = useState<PillRect>({ left: 5, width: 72 });
   const [burstKey, setBurstKey] = useState(0);
+  const [liquidPulse, setLiquidPulse] = useState(false);
 
   const navRef = useRef<HTMLElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
@@ -42,6 +43,13 @@ export default function SiteHeader() {
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, [activeId, updatePillTo]);
+
+  useEffect(() => {
+    if (burstKey === 0) return;
+    setLiquidPulse(true);
+    const timeout = window.setTimeout(() => setLiquidPulse(false), 760);
+    return () => window.clearTimeout(timeout);
+  }, [burstKey]);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -87,7 +95,11 @@ export default function SiteHeader() {
           {SITE_CONFIG.monogram}
         </a>
 
-        <nav aria-label="Main navigation" className="gn-nav" ref={navRef}>
+        <nav
+          aria-label="Main navigation"
+          className={`gn-nav${liquidPulse ? " is-liquid-pulsing" : ""}`}
+          ref={navRef}
+        >
           <svg aria-hidden="true" className="gn-svg-defs">
             <defs>
               <filter id="gn-goo">

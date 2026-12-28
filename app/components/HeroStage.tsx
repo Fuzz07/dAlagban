@@ -209,22 +209,16 @@ export default function HeroStage() {
       if (imgReady) {
         ctx.save();
         ctx.translate(h.x, h.y);
-        const imageAspect = portraitImg.naturalWidth / portraitImg.naturalHeight;
-        const canvasAspect = W / H;
-        let sx = 0;
-        let sy = 0;
-        let sw = portraitImg.naturalWidth;
-        let sh = portraitImg.naturalHeight;
+        const scale = Math.min(
+          W / portraitImg.naturalWidth,
+          H / portraitImg.naturalHeight,
+        );
+        const drawWidth = portraitImg.naturalWidth * scale;
+        const drawHeight = portraitImg.naturalHeight * scale;
+        const dx = (W - drawWidth) / 2;
+        const dy = (H - drawHeight) / 2;
 
-        if (imageAspect > canvasAspect) {
-          sw = portraitImg.naturalHeight * canvasAspect;
-          sx = (portraitImg.naturalWidth - sw) / 2;
-        } else {
-          sh = portraitImg.naturalWidth / canvasAspect;
-          sy = (portraitImg.naturalHeight - sh) / 2;
-        }
-
-        ctx.drawImage(portraitImg, sx, sy, sw, sh, 0, 0, W, H);
+        ctx.drawImage(portraitImg, dx, dy, drawWidth, drawHeight);
         ctx.restore();
       }
 
