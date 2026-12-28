@@ -928,7 +928,7 @@ textarea:focus-visible {
 
 .hero-portrait-frame {
   position: relative;
-  height: 54vh;
+  height: 50vh;
   aspect-ratio: 1024 / 1178;
   pointer-events: auto;
   cursor: pointer;
