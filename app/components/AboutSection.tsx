@@ -97,6 +97,7 @@ export default function AboutSection() {
           <aside
             aria-label="Profile overview"
             className="profile-card"
+            data-depth=""
             data-scroll-item="panel-right"
           >
             <div className="profile-card-head">

@@ -21,6 +21,9 @@ export default function GlowCursor() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const styles = getComputedStyle(document.documentElement);
+    const orange = styles.getPropertyValue("--accent-orange").trim();
+    const purple = styles.getPropertyValue("--accent-purple").trim();
     let rafId = 0;
     let width = 0;
     let height = 0;
@@ -57,8 +60,8 @@ export default function GlowCursor() {
       ctx.clearRect(0, 0, width, height);
 
       if (pointer.active) {
-        pointer.x += (pointer.tx - pointer.x) * 0.8;
-        pointer.y += (pointer.ty - pointer.y) * 0.8;
+        pointer.x += (pointer.tx - pointer.x) * 0.24;
+        pointer.y += (pointer.ty - pointer.y) * 0.24;
 
         const lastPoint = trail[trail.length - 1];
         if (
@@ -81,10 +84,8 @@ export default function GlowCursor() {
         const start = trail[0];
         const end = trail[trail.length - 1];
         const gradient = ctx.createLinearGradient(start.x, start.y, end.x, end.y);
-        gradient.addColorStop(0, "rgba(117, 25, 255, 0.64)");
-        gradient.addColorStop(0.38, "rgba(71, 0, 179, 0.88)");
-        gradient.addColorStop(0.78, "rgb(0, 157, 255)");
-        gradient.addColorStop(1, "rgba(255, 255, 255, 0.88)");
+        gradient.addColorStop(0, orange);
+        gradient.addColorStop(1, purple);
 
         const drawTrail = (lineWidth: number, color: CanvasGradient | string) => {
           ctx.beginPath();
@@ -107,11 +108,16 @@ export default function GlowCursor() {
           ctx.stroke();
         };
 
-        const tailFade = trail[0].life;
-        ctx.globalAlpha = tailFade;
-        drawTrail(20, "rgba(51, 224, 255, 0.47)");
-        drawTrail(8, gradient);
-        drawTrail(2, "rgba(225, 0, 255, 0.72)");
+        const tailFade = end.life;
+        ctx.globalAlpha = tailFade * 0.16;
+        ctx.shadowBlur = 28;
+        ctx.shadowColor = purple;
+        drawTrail(30, purple);
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = tailFade * 0.9;
+        drawTrail(12, gradient);
+        ctx.globalAlpha = tailFade * 0.58;
+        drawTrail(3, orange);
         ctx.globalAlpha = 1;
       }
 

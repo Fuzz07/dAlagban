@@ -182,7 +182,7 @@ export default function ContactSection() {
 
         <div className="ct-grid">
           <div>
-            <div className="ct-console" data-scroll-item="panel-left">
+            <div className="ct-console" data-depth="" data-scroll-item="panel-left">
               <div className="ct-console-head">
                 <div aria-hidden="true" className="ct-lights">
                   <span style={{ background: "#ff5f57" }} />
@@ -254,7 +254,7 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <div className="ct-card" data-scroll-item="panel-right">
+          <div className="ct-card" data-depth="" data-scroll-item="panel-right">
             <div aria-hidden="true" className="ct-card__scan" />
 
             <div className="ct-card-head">

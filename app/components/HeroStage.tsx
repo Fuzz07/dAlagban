@@ -209,7 +209,22 @@ export default function HeroStage() {
       if (imgReady) {
         ctx.save();
         ctx.translate(h.x, h.y);
-        ctx.drawImage(portraitImg, 0, 0, W, H);
+        const imageAspect = portraitImg.naturalWidth / portraitImg.naturalHeight;
+        const canvasAspect = W / H;
+        let sx = 0;
+        let sy = 0;
+        let sw = portraitImg.naturalWidth;
+        let sh = portraitImg.naturalHeight;
+
+        if (imageAspect > canvasAspect) {
+          sw = portraitImg.naturalHeight * canvasAspect;
+          sx = (portraitImg.naturalWidth - sw) / 2;
+        } else {
+          sh = portraitImg.naturalWidth / canvasAspect;
+          sy = (portraitImg.naturalHeight - sh) / 2;
+        }
+
+        ctx.drawImage(portraitImg, sx, sy, sw, sh, 0, 0, W, H);
         ctx.restore();
       }
 
@@ -275,11 +290,15 @@ export default function HeroStage() {
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
     hoverOffsetRef.current.tx = nx * 10;
     hoverOffsetRef.current.ty = ny * 8;
+    e.currentTarget.style.setProperty("--portrait-rx", `${-ny * 6}deg`);
+    e.currentTarget.style.setProperty("--portrait-ry", `${nx * 8}deg`);
   };
 
-  const handlePointerLeave = () => {
+  const handlePointerLeave = (e: ReactMouseEvent<HTMLDivElement>) => {
     hoverOffsetRef.current.tx = 0;
     hoverOffsetRef.current.ty = 0;
+    e.currentTarget.style.removeProperty("--portrait-rx");
+    e.currentTarget.style.removeProperty("--portrait-ry");
   };
 
   const strongStartWords = HERO_COPY.strongStart.split(" ");

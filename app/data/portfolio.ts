@@ -38,11 +38,7 @@ export const SITE_CONFIG = {
   linkedinUrl: "https://linkedin.com/in/davealagban",
   kaggleUrl: "https://kaggle.com/davealagban",
   cvHref: "/dave-alagban-cv.pdf",
-  /**
-   * Drop your own transparent PNG portrait into public/portrait.png
-   * and set portraitImage: "/portrait.png" to replace the studio vector portrait.
-   */
-  portraitImage: "" as string,
+  portraitImage: "/portrait.png" as string,
   musicSrc: "/music-playback.mp3",
   year: "2026",
 } as const;
